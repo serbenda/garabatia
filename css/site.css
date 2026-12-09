@@ -1,5 +1,11 @@
 /* Garabatia — site styles. Storybook look: lavender paper, plum ink, sun-yellow buttons,
-   the six colours of Garabatia as the rainbow ribbon. */
+   the six colours of Garabatia as the rainbow ribbon.
+
+   Sections, in order:
+     fonts and colour variables (:root) · base · buttons · header · hero (cover)
+     sections (game, videos, book, friends, colouring cards, Lucas) · "devuelve los colores"
+     Lucas's sky · Christmas · hidden paper stars, toast and Chispa · drawing licence
+     the secrets of Garabatia · text pages · colouring page · footer · small screens and reduced motion */
 @font-face { font-family: 'Young Serif'; src: url(../fonts/YoungSerif-Regular.woff) format('woff'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Comic Relief'; src: url(../fonts/ComicRelief-Regular.woff) format('woff'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Comic Relief'; src: url(../fonts/ComicRelief-Bold.woff) format('woff'); font-weight: 700; font-display: swap; }
