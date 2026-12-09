@@ -47,13 +47,28 @@ draw or colour stays in their browser.
 
 `sw.js` keeps the site working offline once visited; it never touches `/game/`, which updates on its own.
 
+## Rainbows for Lucas, day and night, stars
+
+- `worker/` is the counter behind “rainbows for Lucas”: a Cloudflare Worker at `https://api.garabatia.com/arcoiris`
+  with a D1 database (`garabatia`, EU jurisdiction). It keeps the total and, for one day, an anonymous hash per
+  connection to cap abuse at 40 a day. The live Worker (`garabatia-api`) was set up in the Cloudflare dashboard;
+  `worker/wrangler.toml` lets you redeploy it with wrangler. The page shows the number once it passes 100.
+- `js/time.js` switches the cover to the night sky from 20:00 to 7:00 on the visitor's clock; the star in the sky
+  leads to the dedication.
+- `js/reveal.js`: on the first visit the cover is a pencil drawing (`img/lapiz-*.webp`) and drawing over it brings the colour back.
+- `js/sky.js`: each counted rainbow is a star over the dedication; stars complete constellations at 50, 200, 500 and 1,500.
+- Christmas (1 December to 6 January, set in `js/time.js`): falling paper stars and Chispa's hat.
+- `js/magic.js`: Chispa flies past now and then; seven paper stars (five on the home page, one on the colouring
+  page, one for catching Chispa) unlock `carne.html`, a drawing licence drawn on the visitor's screen.
+
 ## Adding a colouring page
 
     python3 tools/add_sheet.py drawing.png mago "El mago" "The wizard"
 
-Writes the overlay, thumbnail and A4 PDF, adds the page to `colorear/laminas.json`, a card to
-`index.html` and the English name to `i18n/en.json`. Use a clean black-and-white line drawing with
-closed shapes, so the paint bucket fills each area.
+Writes the overlay (`colorear/lineas/`), thumbnail, original (`colorear/originales/`, not published) and the
+A4 PDF with the logo and title, and adds the page to `colorear/laminas.json`, which the colouring page reads.
+The home page shows four pages and links to the rest. `python3 tools/add_sheet.py --pdfs` rebuilds every PDF.
+Use a clean black-and-white line drawing with closed shapes, so the paint bucket fills each area.
 
 ## Working on it
 

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com https://api.garabatia.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title data-i18n="card.meta">Carné de dibujante · Garabatia</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#5b2e74">
+  <link rel="canonical" href="https://garabatia.com/carne.html" data-en-href="https://garabatia.com/en/carne.html">
+  <link rel="alternate" hreflang="es" href="https://garabatia.com/carne.html">
+  <link rel="alternate" hreflang="en" href="https://garabatia.com/en/carne.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="card-page">
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./" aria-label="Garabatia"><img src="img/logo-300.webp" alt="Garabatia" width="156" height="52"></a>
+      <nav class="menu" aria-label="Secciones" data-i18n-aria="nav.label">
+        <a href="./" data-i18n="nav.home">Inicio</a>
+        <a href="colorear.html" data-i18n="nav.colour">Colorear</a>
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <a href="carne.html" data-lang="es" hreflang="es" lang="es" aria-current="true">ES</a>
+          <a href="en/carne.html" data-lang="en" hreflang="en" lang="en">EN</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <div class="rainbow" aria-hidden="true"></div>
+
+  <main>
+    <section>
+      <div class="wrap stack card-wrap">
+        <h1 data-i18n="card.title">Carné de dibujante de Garabatia</h1>
+
+        <div class="card-locked">
+          <p class="lead" data-i18n="card.locked">Para conseguir tu carné tienes que encontrar las siete estrellas de papel escondidas en la web.</p>
+          <p class="card-stars" aria-live="polite"></p>
+          <p data-i18n="card.hint">Pistas: cinco están en la portada, una en la página de colorear y la última la lleva Chispa cuando pasa volando.</p>
+          <div class="btns"><a class="btn btn-plum" href="./" data-i18n="card.search">Buscar estrellas</a></div>
+        </div>
+
+        <div class="card-make" hidden>
+          <p class="lead" data-i18n="card.ready">¡Lo has conseguido! Escribe tu nombre y te hacemos el carné.</p>
+          <form class="card-form">
+            <label for="card-name" data-i18n="card.name">Tu nombre</label>
+            <input id="card-name" name="name" maxlength="24" autocomplete="off" required>
+            <button type="submit" class="btn btn-sun" data-i18n="card.make">Hacer mi carné</button>
+          </form>
+          <canvas id="card" width="1000" height="630" hidden aria-label="Tu carné de dibujante" data-i18n-aria="card.canvas" role="img"></canvas>
+          <div class="btns card-actions" hidden>
+            <button type="button" class="btn btn-plum" data-act="save" data-i18n="card.save">Guardar carné</button>
+            <button type="button" class="btn btn-line" data-act="print" data-i18n="card.print">Imprimir carné</button>
+          </div>
+          <p class="note" data-i18n="card.private">Tu nombre solo se usa para dibujar el carné en tu pantalla: no se guarda ni se envía.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="rainbow" aria-hidden="true"></div>
+  <footer>
+    <div class="wrap">
+      <div><strong>Garabatia</strong><span data-i18n="footer.made">Hecho con cariño por sus amigos de familia · © 2026</span></div>
+      <nav aria-label="Pie" data-i18n-aria="footer.label">
+        <a href="./" data-i18n="nav.home">Inicio</a>
+        <a href="legal.html" data-i18n="footer.legal">Aviso legal y privacidad</a>
+      </nav>
+    </div>
+  </footer>
+  <img id="print-sheet" alt="">
+  <script src="js/magic.js"></script>
+  <script src="js/carne.js"></script>
+  <!-- Cloudflare Web Analytics: anonymous visit counts, no cookies -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0a0c96cf1a56464a876840a06eb01a5e"}'></script>
+</body>
+</html>

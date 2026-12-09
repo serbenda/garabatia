@@ -2,6 +2,7 @@
 """Add a colouring page to the site.
 
     python3 tools/add_sheet.py <picture> <id> "<Spanish name>" "<English name>"
+    python3 tools/add_sheet.py --pdfs        (rebuild every PDF, e.g. after changing the layout)
 
 <picture> is a black-and-white line drawing (square works best; PNG or JPG). The script writes:
 
@@ -9,8 +10,6 @@
   img/colorear-<id>.webp                  the thumbnail
   colorear/garabatia-colorear-<id>.pdf    the A4 page to print
   colorear/laminas.json                   the new entry (colouring page picker)
-  index.html                              a new card in "Láminas para colorear"
-  i18n/en.json                            the English name
 
 <id> uses lowercase letters, digits and hyphens, e.g. "mago".
 """
@@ -21,13 +20,41 @@ import sys
 from pathlib import Path
 
 import img2pdf
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 SIZE = 800
+FONTS = ROOT / 'tools' / 'fonts'
+
+
+def write_pdf(src, sid, title):
+    """A4 at 150 dpi: logo and title on top, the drawing in the middle, the address at the bottom."""
+    page = Image.new('RGB', (1240, 1754), 'white')
+    logo = Image.open(ROOT / 'img' / 'logo-660.webp').convert('RGBA')
+    lw = 460
+    logo = logo.resize((lw, round(logo.height * lw / logo.width)), Image.LANCZOS)
+    page.paste(logo, ((1240 - lw) // 2, 70), logo)
+    d = ImageDraw.Draw(page)
+    title_font = ImageFont.truetype(str(FONTS / 'YoungSerif-Regular.ttf'), 56)
+    small = ImageFont.truetype(str(FONTS / 'ComicRelief-Regular.ttf'), 30)
+    d.text((620, 70 + logo.height + 40), title, font=title_font, fill=(91, 46, 116), anchor='mt')
+    big = Image.open(src).convert('L')
+    side = max(big.size)
+    sq = Image.new('L', (side, side), 255)
+    sq.paste(big, ((side - big.width) // 2, (side - big.height) // 2))
+    page.paste(sq.resize((1080, 1080), Image.LANCZOS).convert('RGB'), (80, 450))
+    d.text((620, 1640), 'garabatia.com', font=small, fill=(106, 86, 119), anchor='mt')
+    buf = io.BytesIO()
+    page.save(buf, 'JPEG', quality=92, dpi=(150, 150))
+    (ROOT / 'colorear' / f'garabatia-colorear-{sid}.pdf').write_bytes(img2pdf.convert(buf.getvalue()))
 
 
 def main():
+    if sys.argv[1:] == ['--pdfs']:
+        for s in json.loads((ROOT / 'colorear' / 'laminas.json').read_text(encoding='utf-8')):
+            write_pdf(ROOT / 'colorear' / 'originales' / f"{s['id']}.png", s['id'], s['es'])
+            print('pdf', s['id'])
+        return
     if len(sys.argv) != 5:
         sys.exit(__doc__)
     src, sid, es, en = sys.argv[1:]
@@ -56,38 +83,12 @@ def main():
 
     g.convert('RGB').resize((600, 600), Image.LANCZOS).save(ROOT / 'img' / f'colorear-{sid}.webp', 'WEBP', quality=80, method=6)
 
-    # A4 at 150 dpi with the drawing centred
-    page = Image.new('RGB', (1240, 1754), 'white')
-    big = Image.open(src).convert('L')
-    side = max(big.size)
-    sq = Image.new('L', (side, side), 255)
-    sq.paste(big, ((side - big.width) // 2, (side - big.height) // 2))
-    page.paste(sq.resize((1120, 1120), Image.LANCZOS).convert('RGB'), (60, 317))
-    buf = io.BytesIO()
-    page.save(buf, 'JPEG', quality=92, dpi=(150, 150))
-    (ROOT / 'colorear' / f'garabatia-colorear-{sid}.pdf').write_bytes(img2pdf.convert(buf.getvalue()))
+    Image.open(src).convert('L').save(ROOT / 'colorear' / 'originales' / f'{sid}.png', optimize=True)
+    write_pdf(src, sid, es)
 
     sheets.append({'id': sid, 'es': es, 'en': en})
     sheets_file.write_text(json.dumps(sheets, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
-    key = f'colour.{sid}'
-    tr_file = ROOT / 'i18n' / 'en.json'
-    tr = json.loads(tr_file.read_text(encoding='utf-8'))
-    tr[key] = en
-    tr_file.write_text(json.dumps(tr, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-
-    card = (f'          <article class="sheet"><a href="colorear.html?l={sid}" class="sheet-img" tabindex="-1">'
-            f'<img src="img/colorear-{sid}.webp" alt="" width="300" height="300" loading="lazy"></a>'
-            f'<h3 data-i18n="{key}">{es}</h3><div>'
-            f'<a class="btn btn-plum btn-small" href="colorear.html?l={sid}" data-i18n="colour.here">Colorear aquí</a>'
-            f'<a class="btn btn-line btn-small" href="colorear/garabatia-colorear-{sid}.pdf" download data-i18n="print">Imprimir</a>'
-            f'</div></article>\n')
-    index = ROOT / 'index.html'
-    html = index.read_text(encoding='utf-8')
-    marker = '        </div>\n      </div>\n    </section>\n\n    <section id="lucas"'
-    if marker not in html:
-        sys.exit('could not find the end of the colouring section in index.html; add the card by hand')
-    index.write_text(html.replace(marker, card + marker, 1), encoding='utf-8')
     print(f'added "{sid}": {es} / {en}')
 
 

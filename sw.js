@@ -3,7 +3,9 @@ const VERSION = 'dev';   // the deploy writes the commit here, so every release 
 const CACHE = 'garabatia-' + VERSION;
 const CORE = [
   './', 'en/', 'colorear.html', 'en/colorear.html', 'legal.html', 'en/legal.html',
-  'css/site.css', 'js/site.js', 'js/colorear.js', 'colorear/laminas.json',
+  'carne.html', 'en/carne.html',
+  'css/site.css', 'js/site.js', 'js/colorear.js', 'js/magic.js', 'js/time.js', 'js/reveal.js', 'js/sky.js', 'js/carne.js', 'colorear/laminas.json',
+  'img/chispa.webp', 'img/noche-960.webp',
   'fonts/YoungSerif-Regular.woff', 'fonts/ComicRelief-Regular.woff', 'fonts/ComicRelief-Bold.woff',
   'img/logo-300.webp', 'img/logo-440.webp', 'img/portada-960.webp',
   'icons/icon-192.png', 'favicon.png'

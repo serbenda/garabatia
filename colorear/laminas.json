@@ -1,6 +1,87 @@
 [
-  { "id": "garabato", "es": "Garabato", "en": "Scribble" },
-  { "id": "dragon", "es": "El dragón de papel", "en": "The paper dragon" },
-  { "id": "torre", "es": "La torre", "en": "The tower" },
-  { "id": "amigos", "es": "Todos los amigos", "en": "All the friends" }
+  {
+    "id": "garabato",
+    "es": "Garabato",
+    "en": "Scribble"
+  },
+  {
+    "id": "dragon",
+    "es": "El dragón de papel",
+    "en": "The paper dragon"
+  },
+  {
+    "id": "torre",
+    "es": "La torre",
+    "en": "The tower"
+  },
+  {
+    "id": "amigos",
+    "es": "Todos los amigos",
+    "en": "All the friends"
+  },
+  {
+    "id": "valiente",
+    "es": "La valiente",
+    "en": "The brave one"
+  },
+  {
+    "id": "coleta",
+    "es": "La de la coleta",
+    "en": "The one with the ponytail"
+  },
+  {
+    "id": "sonadora",
+    "es": "La soñadora",
+    "en": "The dreamer"
+  },
+  {
+    "id": "farolillo",
+    "es": "El del farolillo",
+    "en": "The lantern boy"
+  },
+  {
+    "id": "hermano",
+    "es": "El hermano y el dinosaurio",
+    "en": "The brother and the dinosaur"
+  },
+  {
+    "id": "pequena",
+    "es": "La pequeña y el dragón",
+    "en": "The little one and the dragon"
+  },
+  {
+    "id": "bebe",
+    "es": "El bebé",
+    "en": "The baby"
+  },
+  {
+    "id": "chispa",
+    "es": "Chispa",
+    "en": "Chispa"
+  },
+  {
+    "id": "mago",
+    "es": "El mago",
+    "en": "The wizard"
+  },
+  {
+    "id": "mago-arcoiris",
+    "es": "El mago dibuja un arcoíris",
+    "en": "The wizard draws a rainbow"
+  },
+  {
+    "id": "todos-arcoiris",
+    "es": "Todos bajo el arcoíris",
+    "en": "All under the rainbow"
+  },
+  {
+    "id": "navidad-mago",
+    "es": "El mago y Chispa en Navidad",
+    "en": "The wizard and Chispa at Christmas"
+  },
+  {
+    "id": "navidad-amigos",
+    "es": "Navidad con todos los amigos",
+    "en": "Christmas with all the friends"
+  }
 ]

@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ['index.html', 'legal.html', 'colorear.html']
+PAGES = ['index.html', 'legal.html', 'colorear.html', 'carne.html']
 
 
 def up(v):
