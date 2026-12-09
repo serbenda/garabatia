@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.3.0 — 2026-12-09
+- Prettier sections: the game is taped onto Garabatia's sky with a big play button; videos look like film stills; the book shows its pages; the friends are stickers without the black background; the colouring pages are taped to the fridge; torn-paper edges between sections.
 - “Secrets of Garabatia” section on the home page: what the rainbows, the stars, the night and Chispa mean.
 - Complete documentation in `docs/`: architecture diagrams, DNS and Cloudflare setup step by step, deployment, content, privacy, runbook, decisions and a rebuild checklist.
 - New README with the site at a glance, architecture, commands and links to the guide.
