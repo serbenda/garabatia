@@ -3,6 +3,7 @@
 ## 1.3.0 — 2026-12-09
 - “Secrets of Garabatia” section on the home page: what the rainbows, the stars, the night and Chispa mean.
 - Complete documentation in `docs/`: architecture diagrams, DNS and Cloudflare setup step by step, deployment, content, privacy, runbook, decisions and a rebuild checklist.
+- New README with the site at a glance, architecture, commands and links to the guide.
 - Image sources in `design/` and `tools/make_images.py`; unit tests, browser smoke tests and a `Makefile`; tests run in CI.
 
 ## 1.2.0 — 2026-12-09
