@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garabatia · Un mundo que se dibuja</title>
+  <meta name="description" content="Garabatia: el juego gratuito Garabatos, películas, un libro ilustrado y láminas para colorear. Un mundo de colores dedicado a Lucas.">
+  <meta name="theme-color" content="#6b3a86">
+  <link rel="canonical" href="https://garabatia.com/">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://garabatia.com/">
+  <meta property="og:title" content="Garabatia">
+  <meta property="og:description" content="Un mundo que se dibuja: juego gratuito, películas, libro y láminas para colorear.">
+  <meta property="og:image" content="https://garabatia.com/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#juego" data-i18n="skip">Saltar al contenido</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./" aria-label="Garabatia"><img src="img/logo.webp" alt="Garabatia" width="141" height="52"></a>
+      <nav class="menu" aria-label="Secciones">
+        <a href="#juego" data-i18n="nav.play">Jugar</a>
+        <a href="#videos" data-i18n="nav.videos">Vídeos</a>
+        <a href="#libro" data-i18n="nav.book">Libro</a>
+        <a href="#amigos" data-i18n="nav.friends">Personajes</a>
+        <a href="#colorear" data-i18n="nav.colour">Colorear</a>
+        <a href="#lucas" data-i18n="nav.lucas">Para Lucas</a>
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <div class="rainbow" aria-hidden="true"></div>
+
+  <main>
+    <div class="hero">
+      <img src="img/portada.webp" alt="" fetchpriority="high">
+      <div class="wrap">
+        <div class="hero-card">
+          <h1><img src="img/logo.webp" alt="Garabatia" width="440" height="162"></h1>
+          <p data-i18n="hero.text">Un mundo donde todo lo que dibujas cobra vida. Juega, mira sus historias y colorea con sus amigos.</p>
+          <div class="btns">
+            <a class="btn btn-sun" href="game/" data-i18n="hero.play">Jugar ahora</a>
+            <a class="btn btn-line" href="#videos" data-i18n="hero.watch">Ver la película</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="juego" class="white">
+      <div class="wrap split">
+        <div class="stack">
+          <h2 data-i18n="game.title">El juego: Garabatos</h2>
+          <p class="lead" data-i18n="game.text">Dibuja puentes, nubes y escaleras para que Garabato llegue a la cima de la torre y devuelva los colores a Garabatia.</p>
+          <ul class="facts">
+            <li data-i18n="game.f1">Gratis, sin anuncios ni registro</li>
+            <li data-i18n="game.f2">Móvil, tablet u ordenador</li>
+            <li data-i18n="game.f3">Para jugar solo o juntos</li>
+            <li data-i18n="game.f4">En español y en inglés</li>
+          </ul>
+          <div class="btns"><a class="btn btn-plum" href="game/" data-i18n="game.cta">Empezar a jugar</a></div>
+        </div>
+        <a href="game/" aria-label="Jugar a Garabatos" data-i18n-aria="game.aria"><img class="shot" src="img/juego.webp" alt="Pantalla de inicio del juego Garabatos" data-i18n-alt="game.alt" loading="lazy"></a>
+      </div>
+    </section>
+
+    <section id="videos">
+      <div class="wrap stack">
+        <h2 data-i18n="videos.title">Vídeos</h2>
+        <p class="lead" data-i18n="videos.text">Historias de Garabatia para ver en familia.</p>
+        <div class="grid3">
+          <article class="video">
+            <div class="thumb"><img src="img/video-pelicula.webp" alt="" loading="lazy"><span class="soon" data-i18n="soon">Muy pronto</span></div>
+            <h3 data-i18n="videos.v1">La película · 5 min</h3>
+            <p data-i18n="videos.v1t">Garabato sube a la torre con sus amigos para devolver los colores.</p>
+          </article>
+          <article class="video">
+            <div class="thumb"><img src="img/video-precuela.webp" alt="" loading="lazy"><span class="soon" data-i18n="soon">Muy pronto</span></div>
+            <h3 data-i18n="videos.v2">Antes de la torre · 2 min</h3>
+            <p data-i18n="videos.v2t">Cómo nació Garabatia, el primer garabato y el primer arcoíris.</p>
+          </article>
+          <article class="video">
+            <div class="thumb"><img src="img/video-dormir.webp" alt="" loading="lazy"><span class="soon" data-i18n="soon">Muy pronto</span></div>
+            <h3 data-i18n="videos.v3">Cuentos para dormir · 3 min</h3>
+            <p data-i18n="videos.v3t">Historias tranquilas para cerrar los ojos bajo las estrellas de papel.</p>
+          </article>
+        </div>
+        <p data-i18n="videos.next">Próximamente: Cuentos de Garabatia, una serie de pequeños episodios.</p>
+      </div>
+    </section>
+
+    <section id="libro" class="white">
+      <div class="wrap split">
+        <img class="book" src="img/libro-es.webp" data-src-en="img/libro-en.webp" alt="Portada del libro Garabatia" data-i18n-alt="book.alt" loading="lazy">
+        <div class="stack">
+          <h2 data-i18n="book.title">El libro ilustrado</h2>
+          <p class="lead" data-i18n="book.text">La historia de Garabato en un cuento de 32 páginas para leer juntos antes de dormir. En español y en inglés.</p>
+          <p><span class="soon" data-i18n="book.soon">Muy pronto en tapa blanda</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="amigos">
+      <div class="wrap stack">
+        <h2 data-i18n="friends.title">Los amigos de Garabatia</h2>
+        <ul class="friends">
+          <li style="--c:var(--violet)"><img src="img/pj-garabato.webp" alt="" loading="lazy"><h3 data-i18n="pj.garabato.n">Garabato</h3><p data-i18n="pj.garabato">Lo llena todo de colores. Hoy es el guardián de Garabatia.</p></li>
+          <li style="--c:var(--red)"><img src="img/pj-valiente.webp" alt="" loading="lazy"><h3 data-i18n="pj.valiente.n">La valiente</h3><p data-i18n="pj.valiente">Siempre va delante.</p></li>
+          <li style="--c:var(--orange)"><img src="img/pj-coleta.webp" alt="" loading="lazy"><h3 data-i18n="pj.coleta.n">La de la coleta</h3><p data-i18n="pj.coleta">Con ella, hasta las setas se ríen.</p></li>
+          <li style="--c:var(--blue)"><img src="img/pj-sonadora.webp" alt="" loading="lazy"><h3 data-i18n="pj.sonadora.n">La soñadora</h3><p data-i18n="pj.sonadora">Sabe el nombre de cada estrella.</p></li>
+          <li style="--c:var(--yellow)"><img src="img/pj-farolillo.webp" alt="" loading="lazy"><h3 data-i18n="pj.farolillo.n">El del farolillo</h3><p data-i18n="pj.farolillo">Con él, la noche se llena de estrellas.</p></li>
+          <li style="--c:var(--green)"><img src="img/pj-hermano.webp" alt="" loading="lazy"><h3 data-i18n="pj.hermano.n">El hermano</h3><p data-i18n="pj.hermano">El de los dinosaurios. Juntos, como siempre.</p></li>
+          <li style="--c:var(--red)"><img src="img/pj-pequena.webp" alt="" loading="lazy"><h3 data-i18n="pj.pequena.n">La pequeña</h3><p data-i18n="pj.pequena">Hace ronronear al dragón de papel.</p></li>
+          <li style="--c:var(--orange)"><img src="img/pj-bebe.webp" alt="" loading="lazy"><h3 data-i18n="pj.bebe.n">El bebé</h3><p data-i18n="pj.bebe">El primero en señalar las estrellas.</p></li>
+          <li style="--c:var(--blue)"><img src="img/pj-chispa.webp" alt="" loading="lazy"><h3>Chispa</h3><p data-i18n="pj.chispa">Un pajarito de papel nacido de un arcoíris.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="colorear" class="white">
+      <div class="wrap stack">
+        <h2 data-i18n="colour.title">Láminas para colorear</h2>
+        <p class="lead" data-i18n="colour.text">Descárgalas, imprímelas en A4 y llénalas de colores.</p>
+        <div class="sheets">
+          <article class="sheet"><img src="img/colorear-garabato.webp" alt="" loading="lazy"><div><h3 data-i18n="pj.garabato.n">Garabato</h3><a class="btn btn-plum btn-small" href="colorear/garabatia-colorear-garabato.pdf" download data-i18n="print">Imprimir</a></div></article>
+          <article class="sheet"><img src="img/colorear-dragon.webp" alt="" loading="lazy"><div><h3 data-i18n="colour.dragon">El dragón de papel</h3><a class="btn btn-plum btn-small" href="colorear/garabatia-colorear-dragon.pdf" download data-i18n="print">Imprimir</a></div></article>
+          <article class="sheet"><img src="img/colorear-torre.webp" alt="" loading="lazy"><div><h3 data-i18n="colour.tower">La torre</h3><a class="btn btn-plum btn-small" href="colorear/garabatia-colorear-torre.pdf" download data-i18n="print">Imprimir</a></div></article>
+          <article class="sheet"><img src="img/colorear-amigos.webp" alt="" loading="lazy"><div><h3 data-i18n="colour.friends">Todos los amigos</h3><a class="btn btn-plum btn-small" href="colorear/garabatia-colorear-amigos.pdf" download data-i18n="print">Imprimir</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="lucas" class="lucas">
+      <img src="img/lucas.webp" alt="" loading="lazy">
+      <div class="wrap">
+        <p data-i18n="lucas.text">Lucas, cada vez que veamos un arcoíris sabremos que estás dibujando. Te queremos.</p>
+        <img class="firma" src="img/firma-es.webp" data-src-en="img/firma-en.webp" alt="Tus amigos de familia" data-i18n-alt="lucas.sign" loading="lazy">
+      </div>
+    </section>
+  </main>
+
+  <div class="rainbow" aria-hidden="true"></div>
+  <footer>
+    <div class="wrap">
+      <div><strong>Garabatia</strong><span data-i18n="footer.made">Hecho con cariño por sus amigos de familia · © 2026</span></div>
+      <nav aria-label="Pie">
+        <a href="game/" data-i18n="nav.play">Jugar</a>
+        <a href="#videos" data-i18n="nav.videos">Vídeos</a>
+        <a href="#colorear" data-i18n="nav.colour">Colorear</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/i18n.js"></script>
+</body>
+</html>

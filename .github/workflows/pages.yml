@@ -1,0 +1,53 @@
+# Builds garabatia.com: this repo at / and the game (serbenda/garabatos) at /game.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [game-updated]
+  schedule:
+    - cron: '17 */6 * * *'   # picks up game releases even without a dispatch
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: serbenda/garabatos
+          path: _game
+      - name: Assemble site
+        run: |
+          mkdir -p _site/game
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_game' --exclude '_site' \
+            --exclude 'README.md' --exclude 'CHANGELOG.md' ./ _site/
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'tests' --exclude 'tools' \
+            --exclude 'docs' --exclude 'CNAME' --exclude 'package*.json' --exclude '*.md' \
+            _game/ _site/game/
+          test -f _site/index.html && test -f _site/game/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
