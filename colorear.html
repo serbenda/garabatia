@@ -3,13 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title data-i18n="paint.meta">Colorear · Garabatia</title>
   <meta name="description" content="Colorea las láminas de Garabatia en el móvil, la tablet o el ordenador." data-i18n-content="paint.description">
   <meta name="theme-color" content="#5b2e74">
   <link rel="canonical" href="https://garabatia.com/colorear.html" data-en-href="https://garabatia.com/en/colorear.html">
   <link rel="alternate" hreflang="es" href="https://garabatia.com/colorear.html">
   <link rel="alternate" hreflang="en" href="https://garabatia.com/en/colorear.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Colorea Garabatia" data-i18n-content="paint.title">
+  <meta property="og:image" content="https://garabatia.com/img/og-colorear.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="css/site.css">
 </head>
@@ -32,15 +38,34 @@
   <main class="paint">
     <div class="wrap">
       <h1 class="paint-title" data-i18n="paint.title">Colorea Garabatia</h1>
-      <p class="paint-help" data-i18n="paint.help">Elige un color y toca una zona del dibujo para rellenarla.</p>
+      <p class="paint-help" data-i18n="paint.help">Elige un color y toca una zona del dibujo para rellenarla. Con dos dedos puedes acercar el dibujo.</p>
 
       <div class="paint-layout">
         <div class="paint-board">
-          <canvas id="fill" width="800" height="800" aria-label="Lámina para colorear" data-i18n-aria="paint.canvas" role="img"></canvas>
-          <img id="lines" alt="" width="800" height="800">
+          <div class="paint-stage">
+            <canvas id="fill" width="800" height="800" aria-label="Lámina para colorear" data-i18n-aria="paint.canvas" role="img"></canvas>
+            <img id="lines" alt="" width="800" height="800">
+          </div>
+          <div class="zoom" role="group" aria-label="Zoom">
+            <button type="button" data-zoom="in" aria-label="Acercar" data-i18n-aria="paint.zoomin">+</button>
+            <button type="button" data-zoom="out" aria-label="Alejar" data-i18n-aria="paint.zoomout">−</button>
+            <button type="button" data-zoom="fit" aria-label="Ver la lámina entera" data-i18n-aria="paint.zoomfit">⤢</button>
+          </div>
         </div>
 
         <div class="paint-tools">
+          <fieldset class="tools">
+            <legend data-i18n="paint.tool">Herramienta</legend>
+            <div class="tool-row">
+              <button type="button" class="tool" data-tool="fill" aria-pressed="true" data-i18n="paint.bucket">Bote de pintura</button>
+              <button type="button" class="tool" data-tool="pencil" aria-pressed="false" data-i18n="paint.pencil">Lápiz</button>
+            </div>
+            <div class="tool-row sizes" hidden>
+              <button type="button" class="size" data-size="6" aria-pressed="false" data-i18n="paint.thin">Fino</button>
+              <button type="button" class="size" data-size="16" aria-pressed="true" data-i18n="paint.medium">Medio</button>
+              <button type="button" class="size" data-size="34" aria-pressed="false" data-i18n="paint.thick">Grueso</button>
+            </div>
+          </fieldset>
           <fieldset class="palette">
             <legend data-i18n="paint.colours">Colores</legend>
             <div class="swatches"></div>
@@ -49,16 +74,12 @@
             <button type="button" class="btn btn-line btn-small" data-act="undo" data-i18n="paint.undo">Deshacer</button>
             <button type="button" class="btn btn-line btn-small" data-act="clear" data-i18n="paint.clear">Empezar de nuevo</button>
             <button type="button" class="btn btn-plum btn-small" data-act="save" data-i18n="paint.save">Guardar dibujo</button>
+            <button type="button" class="btn btn-line btn-small" data-act="print" data-i18n="paint.print">Imprimir dibujo</button>
             <a class="btn btn-line btn-small" id="pdf" href="colorear/garabatia-colorear-garabato.pdf" download data-i18n="paint.pdf">Lámina en PDF</a>
           </div>
           <fieldset class="picker">
             <legend data-i18n="paint.sheets">Láminas</legend>
-            <div class="picker-list">
-              <a href="?l=garabato" data-sheet="garabato"><img src="img/colorear-garabato.webp" alt="Garabato" data-i18n-alt="pj.garabato.n" width="80" height="80"></a>
-              <a href="?l=dragon" data-sheet="dragon"><img src="img/colorear-dragon.webp" alt="El dragón de papel" data-i18n-alt="colour.dragon" width="80" height="80"></a>
-              <a href="?l=torre" data-sheet="torre"><img src="img/colorear-torre.webp" alt="La torre" data-i18n-alt="colour.tower" width="80" height="80"></a>
-              <a href="?l=amigos" data-sheet="amigos"><img src="img/colorear-amigos.webp" alt="Todos los amigos" data-i18n-alt="colour.friends" width="80" height="80"></a>
-            </div>
+            <div class="picker-list"></div>
           </fieldset>
         </div>
       </div>
@@ -76,7 +97,10 @@
       </nav>
     </div>
   </footer>
+  <img id="print-sheet" alt="">
   <script src="js/site.js"></script>
   <script src="js/colorear.js"></script>
+  <!-- Cloudflare Web Analytics: anonymous visit counts, no cookies -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0a0c96cf1a56464a876840a06eb01a5e"}'></script>
 </body>
 </html>

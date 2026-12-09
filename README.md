@@ -13,9 +13,18 @@ The website of [garabatia.com](https://garabatia.com): a world where everything 
 
 ## How it is published
 
-`.github/workflows/pages.yml` checks out this repo and `serbenda/garabatos`, puts the game in `_site/game/` (without its `CNAME`, tests, tools and docs) and deploys `_site` to GitHub Pages.
+`tools/build_site.sh` assembles `_site/`: this repository, the English pages, and the game from
+`serbenda/garabatos` in `_site/game/` (without its `CNAME`, tests, tools and docs).
+`tools/check_site.py` then checks it. `.github/workflows/pages.yml` runs both and deploys to GitHub Pages.
 
-It runs on every push to `main`, by hand (*Actions › Deploy › Run workflow*), every 6 hours, and on a `repository_dispatch` of type `game-updated` sent from the game repo.
+It runs on every push to `main`, by hand (*Actions › Deploy › Run workflow*), every 6 hours, and on a
+`repository_dispatch` of type `game-updated` that the game repository sends when its `main` changes.
+
+| Workflow | When | What |
+| --- | --- | --- |
+| `pages.yml` (Deploy) | push to `main`, game update, every 6 h | builds, checks and publishes |
+| `ci.yml` (CI) | every pull request | builds and checks the site, Lighthouse report as an artifact |
+| `uptime.yml` (Uptime) | every 30 min | opens an issue labelled `web-caida` if a page fails, closes it when it is back |
 
 The custom domain is set in *Settings › Pages*; with an Actions deployment no `CNAME` file is needed.
 
@@ -29,10 +38,22 @@ The Spanish pages are the source. Every translatable element carries a `data-i18
 The language is stored under the `garabatos-lang` key, the same one the game uses, so both open in
 the same language. A first visit from a browser that is not in Spanish goes to `/en/` once.
 
-## Privacy
+## Privacy and security
 
-No cookies, no analytics, nothing loaded from other sites: the fonts (`fonts/`, SIL OFL) and
-images are served from this repository. What visitors draw or colour stays in their browser.
+No cookies and no ads. The fonts (`fonts/`, SIL OFL) and images are served from this repository.
+Visits are counted with Cloudflare Web Analytics (cookieless beacon), the only thing loaded from
+another site. Every page carries a Content-Security-Policy that allows nothing else. What visitors
+draw or colour stays in their browser.
+
+`sw.js` keeps the site working offline once visited; it never touches `/game/`, which updates on its own.
+
+## Adding a colouring page
+
+    python3 tools/add_sheet.py drawing.png mago "El mago" "The wizard"
+
+Writes the overlay, thumbnail and A4 PDF, adds the page to `colorear/laminas.json`, a card to
+`index.html` and the English name to `i18n/en.json`. Use a clean black-and-white line drawing with
+closed shapes, so the paint bucket fills each area.
 
 ## Working on it
 

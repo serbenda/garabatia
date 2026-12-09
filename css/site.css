@@ -117,9 +117,22 @@ section { padding: 80px 0; scroll-margin-top: 72px; }
 .paint-help { margin: 6px 0 22px; }
 .paint-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
 .paint-board { position: relative; aspect-ratio: 1; width: 100%; max-width: 720px; background: var(--white); border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px rgba(53, 34, 63, .15); }
-.paint-board canvas, .paint-board img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.paint-board canvas { touch-action: manipulation; cursor: pointer; }
-.paint-board img { pointer-events: none; }
+.paint-board { touch-action: none; }
+.paint-stage { position: absolute; inset: 0; transform-origin: 0 0; }
+.paint-stage canvas, .paint-stage img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.paint-stage canvas { cursor: pointer; }
+.paint-stage img { pointer-events: none; }
+.zoom { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; }
+.zoom button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(53, 34, 63, .78); color: var(--white); font: 700 22px/1 var(--body); cursor: pointer; }
+.tool-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.tool-row + .tool-row { margin-top: 8px; }
+.tool, .size { font: inherit; font-size: 15px; font-weight: 700; padding: 8px 14px; min-height: 40px; border-radius: 999px; border: 2px solid var(--plum); background: var(--white); color: var(--plum-dark); cursor: pointer; }
+.tool[aria-pressed="true"], .size[aria-pressed="true"] { background: var(--plum); color: var(--white); }
+#print-sheet { display: none; }
+@media print {
+  body.paint-page > * { display: none !important; }
+  body.paint-page > #print-sheet { display: block !important; width: 100%; max-width: 18cm; margin: 0 auto; }
+}
 .paint-tools { display: flex; flex-direction: column; gap: 20px; }
 .paint-tools fieldset { border: 0; margin: 0; padding: 0; }
 .paint-tools legend { font-family: var(--title); color: var(--plum); font-size: 20px; margin-bottom: 8px; }
