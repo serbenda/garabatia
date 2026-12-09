@@ -1,0 +1,13 @@
+# For deploying from a computer with wrangler; the live Worker was set up in the Cloudflare dashboard
+# with the same name, binding and domain.
+name = "garabatia-api"
+main = "contador.js"
+compatibility_date = "2026-12-01"
+routes = [{ pattern = "api.garabatia.com", custom_domain = true }]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "garabatia"
+database_id = "e4e90b6e-5bfc-499d-a090-07aa9f6aca12"
+
+# secret: SALT (any long random string), set with `wrangler secret put SALT`

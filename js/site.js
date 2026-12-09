@@ -66,6 +66,7 @@
 
   function draw(now) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.globalCompositeOperation = document.documentElement.classList.contains('night') ? 'lighter' : 'source-over';
     var w = 12 * dpr;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
@@ -107,7 +108,12 @@
     var p = point(e), last = current.pts[current.pts.length - 1];
     if (Math.abs(p.x - last.x) + Math.abs(p.y - last.y) > 2 * dpr) current.pts.push(p);
   });
-  function end() { if (current) { current.end = performance.now(); current = null; } }
+  function end() {
+    if (!current) return;
+    current.end = performance.now();
+    if (current.pts.length >= 8 && window.garabatia) window.garabatia.rainbow();   // a real stroke, not a tap
+    current = null;
+  }
   canvas.addEventListener('pointerup', end);
   canvas.addEventListener('pointercancel', end);
 

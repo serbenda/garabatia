@@ -47,6 +47,17 @@ draw or colour stays in their browser.
 
 `sw.js` keeps the site working offline once visited; it never touches `/game/`, which updates on its own.
 
+## Rainbows for Lucas, day and night, stars
+
+- `worker/` is the counter behind “rainbows for Lucas”: a Cloudflare Worker at `https://api.garabatia.com/arcoiris`
+  with a D1 database (`garabatia`, EU jurisdiction). It keeps the total and, for one day, an anonymous hash per
+  connection to cap abuse at 40 a day. The live Worker (`garabatia-api`) was set up in the Cloudflare dashboard;
+  `worker/wrangler.toml` lets you redeploy it with wrangler. The page shows the number once it passes 100.
+- `js/time.js` switches the cover to the night sky from 20:00 to 7:00 on the visitor's clock; the star in the sky
+  leads to the dedication.
+- `js/magic.js`: Chispa flies past now and then; seven paper stars (five on the home page, one on the colouring
+  page, one for catching Chispa) unlock `carne.html`, a drawing licence drawn on the visitor's screen.
+
 ## Adding a colouring page
 
     python3 tools/add_sheet.py drawing.png mago "El mago" "The wizard"

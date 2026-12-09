@@ -289,6 +289,7 @@
   });
   document.querySelector('[data-act=clear]').addEventListener('click', function () { snapshot(); blank(); });
   document.querySelector('[data-act=save]').addEventListener('click', function () {
+    if (window.garabatia) window.garabatia.rainbow();
     composite().toBlob(function (blob) {
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -299,6 +300,7 @@
     }, 'image/png');
   });
   document.querySelector('[data-act=print]').addEventListener('click', function () {
+    if (window.garabatia) window.garabatia.rainbow();
     var img = document.getElementById('print-sheet');
     img.onload = function () { img.onload = null; window.print(); };
     img.src = composite().toDataURL('image/png');

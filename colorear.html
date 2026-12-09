@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com https://api.garabatia.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title data-i18n="paint.meta">Colorear · Garabatia</title>
   <meta name="description" content="Colorea las láminas de Garabatia en el móvil, la tablet o el ordenador." data-i18n-content="paint.description">
   <meta name="theme-color" content="#5b2e74">
@@ -68,6 +68,7 @@
           </fieldset>
           <fieldset class="palette">
             <legend data-i18n="paint.colours">Colores</legend>
+            <button type="button" class="star star-right" data-star="6" aria-label="Estrella escondida" data-i18n-aria="stars.hidden"></button>
             <div class="swatches"></div>
           </fieldset>
           <div class="paint-actions">
@@ -98,6 +99,7 @@
     </div>
   </footer>
   <img id="print-sheet" alt="">
+  <script src="js/magic.js"></script>
   <script src="js/site.js"></script>
   <script src="js/colorear.js"></script>
   <!-- Cloudflare Web Analytics: anonymous visit counts, no cookies -->

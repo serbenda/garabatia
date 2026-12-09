@@ -103,5 +103,20 @@
   "paint.thin": "Thin",
   "paint.medium": "Medium",
   "paint.thick": "Thick",
-  "paint.print": "Print drawing"
+  "paint.print": "Print drawing",
+  "night.star": "Lucas's star",
+  "stars.hidden": "Hidden star",
+  "card.meta": "Drawing licence · Garabatia",
+  "card.title": "Garabatia drawing licence",
+  "card.locked": "To get your licence, find the seven paper stars hidden around the website.",
+  "card.hint": "Hints: five are on the home page, one on the colouring page, and the last one is carried by Chispa when she flies past.",
+  "card.search": "Look for stars",
+  "card.ready": "You did it! Write your name and we'll make your licence.",
+  "card.name": "Your name",
+  "card.make": "Make my licence",
+  "card.canvas": "Your drawing licence",
+  "card.save": "Save licence",
+  "card.print": "Print licence",
+  "card.private": "Your name is only used to draw the licence on your screen: it is not stored or sent anywhere.",
+  "legal.counter": "The “rainbows for Lucas” counter adds one each time someone draws a rainbow on the home page, saves or prints a colouring page or makes their licence. Only that “+1” is sent. So that nobody can inflate it, the server (Cloudflare, in the European Union) keeps an anonymous fingerprint of the connection for one day, calculated so that your IP address cannot be worked out from it."
 }

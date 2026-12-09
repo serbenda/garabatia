@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 — 2026-12-09
+- “Rainbows for Lucas”: every rainbow drawn, colouring saved or printed and licence made adds one to a shared counter.
+- Night cover from 20:00 to 7:00, with Lucas's star leading to the dedication; rainbows drawn at night glow.
+- Chispa flies past; seven hidden paper stars unlock a printable drawing licence.
+- Hand-drawn touches: crayon underline under headings, rainbow underline in the menu, paper texture, pencil cursor.
+
 ## 1.1.0 — 2026-12-09
 - Colouring: zoom with two fingers, the buttons or ctrl + wheel; a pencil in three sizes; print the coloured drawing; pages listed in `colorear/laminas.json` and added with `tools/add_sheet.py`.
 - The site can be installed as an app and works offline once visited.
