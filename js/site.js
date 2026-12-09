@@ -32,6 +32,15 @@
     });
   });
 
+  // Offline support: the site keeps working without a connection once visited.
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    var logo = document.querySelector('.logo');
+    var root = new URL(logo ? logo.getAttribute('href') : './', location.href);
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register(new URL('sw.js', root).href, { scope: root.pathname }).catch(function () { /* offline mode is optional */ });
+    });
+  }
+
   // ---- rainbow sketch over the hero ----
   var hero = document.querySelector('.hero');
   var canvas = hero && hero.querySelector('.sketch');

@@ -1,0 +1,55 @@
+# Checks garabatia.com every 30 minutes and opens an issue if something is down; closes it when it is back.
+name: Uptime
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the pages
+        id: check
+        run: |
+          fail=""
+          probe() {   # url, expected status, text or redirect target
+            for try in 1 2 3; do
+              code=$(curl -s -o /tmp/body -w '%{http_code} %{redirect_url}' --max-time 20 "$1" || echo "000")
+              status=${code%% *}; where=${code#* }
+              if [ "$status" = "$2" ] && { [ "$2" = "200" ] && grep -q "$3" /tmp/body || [ "$where" = "$3" ]; }; then return 0; fi
+              sleep 20
+            done
+            fail="$fail- $1 → $code"$'\n'
+          }
+          probe https://garabatia.com/ 200 'Garabatia'
+          probe https://garabatia.com/en/ 200 'A world you draw'
+          probe https://garabatia.com/colorear.html 200 'Garabatia'
+          probe https://garabatia.com/game/ 200 'Garabatos'
+          probe https://garabatos.bendi.dev/ 301 'https://garabatia.com/game/'
+          {
+            echo 'failed<<EOF'
+            printf '%s' "$fail"
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          FAILED: ${{ steps.check.outputs.failed }}
+        run: |
+          gh label create web-caida --color E4574B --description "garabatia.com no responde bien" --force >/dev/null
+          open=$(gh issue list --label web-caida --state open --json number --jq '.[0].number')
+          now=$(date -u '+%Y-%m-%d %H:%M UTC')
+          if [ -n "$FAILED" ]; then
+            body="Comprobación de $now:"$'\n\n'"$FAILED"
+            if [ -n "$open" ]; then gh issue comment "$open" --body "$body"
+            else gh issue create --title "garabatia.com no responde bien" --label web-caida --body "$body"; fi
+            exit 1
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "Vuelve a funcionar ($now)."
+          fi
