@@ -50,7 +50,7 @@
     colours.forEach(function (c, i) { ctx.fillStyle = c; ctx.fillRect(i * W / 6, H - 26, W / 6 + 1, 26); });
     ctx.fillStyle = '#5B2E74';
     ctx.beginPath(); ctx.roundRect(0, 0, W, 150, [36, 36, 0, 0]); ctx.fill();
-    ctx.drawImage(imgs[0], 40, 18, 310, 114);
+    ctx.drawImage(imgs[0], 40, 23, 310, 104);
     ctx.fillStyle = '#ffffff';
     ctx.font = '34px "Young Serif", Georgia, serif';
     ctx.textAlign = 'right';

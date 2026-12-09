@@ -1,6 +1,10 @@
 # Changelog
 
 ## 1.2.0 — 2026-12-09
+- “Bring the colours back”: on the first visit the cover is a pencil drawing and the visitor's strokes bring its colour back; Chispa says thanks.
+- Lucas's sky: every rainbow is a star over the dedication, and together they complete constellations (a rainbow, Chispa, the pencil, Garabato); your own stars glow brighter.
+- Christmas in Garabatia (1 December to 6 January): paper stars fall over the cover and Chispa wears a hat.
+- New full-colour logo everywhere, and new share images.
 - “Rainbows for Lucas”: every rainbow drawn, colouring saved or printed and licence made adds one to a shared counter.
 - Night cover from 20:00 to 7:00, with Lucas's star leading to the dedication; rainbows drawn at night glow.
 - Chispa flies past; seven hidden paper stars unlock a printable drawing licence.

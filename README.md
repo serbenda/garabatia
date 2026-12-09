@@ -55,6 +55,9 @@ draw or colour stays in their browser.
   `worker/wrangler.toml` lets you redeploy it with wrangler. The page shows the number once it passes 100.
 - `js/time.js` switches the cover to the night sky from 20:00 to 7:00 on the visitor's clock; the star in the sky
   leads to the dedication.
+- `js/reveal.js`: on the first visit the cover is a pencil drawing (`img/lapiz-*.webp`) and drawing over it brings the colour back.
+- `js/sky.js`: each counted rainbow is a star over the dedication; stars complete constellations at 50, 200, 500 and 1,500.
+- Christmas (1 December to 6 January, set in `js/time.js`): falling paper stars and Chispa's hat.
 - `js/magic.js`: Chispa flies past now and then; seven paper stars (five on the home page, one on the colouring
   page, one for catching Chispa) unlock `carne.html`, a drawing licence drawn on the visitor's screen.
 

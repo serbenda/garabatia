@@ -52,7 +52,7 @@ p { margin: 0; }
 /* header */
 .top { background: var(--plum-dark); position: sticky; top: 0; z-index: 5; }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; min-height: 72px; padding-top: 8px; padding-bottom: 8px; }
-.top .logo img { height: 52px; width: auto; }
+.top .logo img { height: 52px; width: auto; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .25)); }
 .menu { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; font-size: 17px; }
 .menu a { text-decoration: none; color: #fff; padding-bottom: 4px; background: linear-gradient(90deg, var(--red), var(--orange), var(--yellow), var(--green), var(--blue), var(--violet)) left bottom / 0 3px no-repeat; transition: background-size .25s ease; }
 .menu a:hover, .menu a:focus-visible { background-size: 100% 3px; }
@@ -75,7 +75,7 @@ p { margin: 0; }
 .rainbow-count { font-size: 16px; font-weight: 700; color: #ffe9a8; margin: 0; }
 .rainbow-count:empty { display: none; }
 .lucas-count { color: #fffbf0; font-size: 18px !important; text-shadow: 0 2px 10px rgba(15, 15, 50, .7); }
-.hero .wrap { position: relative; width: 100%; padding-bottom: 48px; pointer-events: none; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.hero .wrap { position: relative; z-index: 2; width: 100%; padding-bottom: 48px; pointer-events: none; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .hero-card, .draw-toggle { pointer-events: auto; }
 .sketch { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: url(../img/lapiz.png) 2 30, crosshair; }
 .hero.drawing .sketch { touch-action: none; }
@@ -83,7 +83,7 @@ p { margin: 0; }
 .draw-toggle::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -1px; border-radius: 50%; background: conic-gradient(var(--red), var(--orange), var(--yellow), var(--green), var(--blue), var(--violet), var(--red)); }
 .draw-toggle[aria-pressed="true"] { background: var(--sun); color: var(--ink); border-color: var(--sun); }
 .hero-card { max-width: 560px; background: rgba(53, 34, 63, .86); color: #fff; border-radius: 28px; padding: 32px 36px; box-shadow: 0 18px 50px rgba(53, 34, 63, .25); display: flex; flex-direction: column; gap: 16px; }
-.hero-card h1 img { width: 100%; max-width: 440px; height: auto; }
+.hero-card h1 img { width: 100%; max-width: 440px; height: auto; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .3)); }
 .hero-card p { font-size: 20px; }
 
 /* sections */
@@ -114,9 +114,27 @@ section { padding: 80px 0; scroll-margin-top: 72px; }
 .sheet h3 { font-size: 19px; color: var(--plum-dark); }
 .lucas { position: relative; min-height: 560px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #1f2350; padding: 0; }
 .lucas > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.lucas .wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; padding-top: 48px; padding-bottom: 180px; }
+.lucas .wrap { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; padding-top: 48px; padding-bottom: 180px; }
 .lucas p { max-width: 720px; font-size: clamp(22px, 3vw, 30px); line-height: 1.45; color: #fffbf0; text-shadow: 0 2px 12px rgba(15, 15, 50, .7); }
 .lucas .firma { width: min(520px, 90%); }
+
+/* "Devuelve los colores": the pencil cover on the first visit */
+.reveal { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: url(../img/lapiz.png) 2 30, crosshair; opacity: 0; transition: opacity 1.4s ease; }
+.reveal.ready { opacity: 1; }
+.reveal.gone { opacity: 0; pointer-events: none; }
+.hero.revealing .draw-toggle { display: none; }
+.hero.revealing .sketch { pointer-events: none; }
+.reveal-hint { pointer-events: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; max-width: 460px; background: rgba(53, 34, 63, .86); color: #fff; border-radius: 20px; padding: 14px 18px; font-weight: 700; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+.reveal-skip { font: inherit; font-size: 15px; color: var(--ink); background: var(--white); border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+
+/* Lucas's sky */
+.lucas > .sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Christmas */
+.snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.snow i { position: absolute; top: -40px; width: calc(22px * var(--s)); height: calc(22px * var(--s)); background: var(--c); clip-path: polygon(50% 0, 61% 36%, 100% 38%, 69% 60%, 80% 100%, 50% 75%, 20% 100%, 31% 60%, 0 38%, 39% 36%); opacity: .85; animation: fall linear infinite; }
+@keyframes fall { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(24px, 50vh) rotate(180deg); } 100% { transform: translate(-12px, 105vh) rotate(360deg); } }
+.navidad .chispa-fly::after { content: ""; position: absolute; top: -6px; left: 46px; width: 34px; height: 30px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 30'%3E%3Cpath d='M3 24 Q12 2 28 6 L22 24 Z' fill='%23e4574b' stroke='%2335223f' stroke-width='1.5'/%3E%3Crect x='1' y='22' width='24' height='7' rx='3.5' fill='%23fff' stroke='%2335223f' stroke-width='1.5'/%3E%3Ccircle cx='29' cy='7' r='4' fill='%23fff' stroke='%2335223f' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat; transform: rotate(12deg); }
 
 /* hidden paper stars, toast and Chispa */
 .star { position: relative; display: inline-block; width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer; vertical-align: middle; opacity: .55; }

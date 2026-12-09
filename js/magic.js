@@ -14,7 +14,10 @@
     again: 'You already found this star',
     all: 'You found all seven stars!',
     card: 'Get your drawing licence',
-    chispa: 'Catch Chispa'
+    chispa: 'Catch Chispa',
+    yours: 'Your rainbow is now a star in Lucas’s sky ✦',
+    skyMany: function (n) { return n.toLocaleString('en-GB') + ' stars are shining in Lucas’s sky'; },
+    skyFew: 'Every rainbow you draw lights a star in Lucas’s sky'
   } : {
     many: function (n) { return 'Ya hay ' + n.toLocaleString('es-ES') + ' arcoíris dibujados para Lucas'; },
     few: 'Dibuja un arcoíris para Lucas: cada uno cuenta',
@@ -22,7 +25,10 @@
     again: 'Esta estrella ya la tenías',
     all: '¡Has encontrado las siete estrellas!',
     card: 'Consigue tu carné de dibujante',
-    chispa: 'Atrapa a Chispa'
+    chispa: 'Atrapa a Chispa',
+    yours: 'Tu arcoíris ya es una estrella en el cielo de Lucas ✦',
+    skyMany: function (n) { return 'Ya brillan ' + n.toLocaleString('es-ES') + ' estrellas en el cielo de Lucas'; },
+    skyFew: 'Cada arcoíris que dibujas enciende una estrella en el cielo de Lucas'
   };
   var root = new URL((document.querySelector('.logo') || { getAttribute: function () { return './'; } }).getAttribute('href'), location.href);
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -31,10 +37,13 @@
   var counts = document.querySelectorAll('.rainbow-count');
   function show(total) {
     Array.prototype.forEach.call(counts, function (el) {
-      el.textContent = total >= SHOW_FROM ? T.many(total) : T.few;
+      var sky = el.classList.contains('lucas-count');
+      el.textContent = total >= SHOW_FROM ? (sky ? T.skyMany(total) : T.many(total)) : (sky ? T.skyFew : T.few);
       el.hidden = false;
     });
+    document.dispatchEvent(new CustomEvent('garabatia:total', { detail: total }));
   }
+  function mine() { try { return JSON.parse(localStorage.getItem('garabatia-mis-estrellas') || '[]'); } catch (e) { return []; } }
   if (counts.length) {
     show(0);
     fetch(API, { mode: 'cors' }).then(function (r) { return r.json(); }).then(function (d) { show(d.total || 0); }).catch(function () { /* offline: keep the invitation */ });
@@ -44,7 +53,16 @@
     var now = Date.now();
     if (now - last < 4000) return;            // one per few seconds is plenty
     last = now;
-    fetch(API, { method: 'POST', mode: 'cors' }).then(function (r) { return r.json(); }).then(function (d) { if (d.total) show(d.total); }).catch(function () {});
+    fetch(API, { method: 'POST', mode: 'cors' }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.total) return;
+      if (!d.limited) {
+        var list = mine();
+        list.push(d.total);
+        try { localStorage.setItem('garabatia-mis-estrellas', JSON.stringify(list.slice(-50))); } catch (e) { /* storage blocked */ }
+        if (list.length === 1) setTimeout(function () { toast(T.yours); }, 3600);
+      }
+      show(d.total);
+    }).catch(function () {});
   }
 
   // ---- toast ----
@@ -120,5 +138,23 @@
     }
   }
 
-  window.garabatia = { rainbow: rainbow, stars: found, total: STARS };
+  // ---- Christmas: paper stars fall over the cover (1 December to 6 January) ----
+  var hero = document.querySelector('.hero');
+  if (hero && document.documentElement.classList.contains('navidad') && !still.matches) {
+    var snow = document.createElement('div');
+    snow.className = 'snow';
+    snow.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 18; i++) {
+      var f = document.createElement('i');
+      f.style.left = (Math.random() * 100) + '%';
+      f.style.animationDelay = (-Math.random() * 14) + 's';
+      f.style.animationDuration = (10 + Math.random() * 8) + 's';
+      f.style.setProperty('--s', (0.5 + Math.random() * 0.8).toFixed(2));
+      f.style.setProperty('--c', ['#fff7c2', '#ffffff', '#f5c842', '#f49ac1', '#9cd3f0'][i % 5]);
+      snow.appendChild(f);
+    }
+    hero.insertBefore(snow, hero.querySelector('.wrap'));
+  }
+
+  window.garabatia = { rainbow: rainbow, stars: found, total: STARS, toast: toast, fly: function () { if (!still.matches) fly(); }, mine: mine };
 })();
