@@ -1,84 +1,173 @@
-# Garabatia
+<div align="center">
 
-The website of [garabatia.com](https://garabatia.com): a world where everything you draw comes to life, made in memory of Lucas.
+<a href="https://garabatia.com"><img src="img/logo-660.webp" alt="Garabatia" width="330"></a>
 
-**Full documentation:** [docs/](docs/README.md) — architecture diagrams, every DNS record and Cloudflare setting, deployment, operations runbook, decisions and a rebuild-from-scratch checklist.
+### A world where everything you draw comes to life
 
-| Path | What it is |
+*Un mundo donde todo lo que dibujas cobra vida* — made in memory of Lucas.
+
+[![Live](https://img.shields.io/badge/live-garabatia.com-6b2d5c)](https://garabatia.com)
+[![Deploy](https://github.com/serbenda/garabatia/actions/workflows/pages.yml/badge.svg)](https://github.com/serbenda/garabatia/actions/workflows/pages.yml)
+[![CI](https://github.com/serbenda/garabatia/actions/workflows/ci.yml/badge.svg)](https://github.com/serbenda/garabatia/actions/workflows/ci.yml)
+[![Uptime](https://github.com/serbenda/garabatia/actions/workflows/uptime.yml/badge.svg)](https://github.com/serbenda/garabatia/actions/workflows/uptime.yml)
+![No cookies](https://img.shields.io/badge/cookies-none-3a8f5c)
+![No framework](https://img.shields.io/badge/framework-none-555)
+
+**[Visit the site](https://garabatia.com)** · **[Play the game](https://garabatia.com/game/)** · **[Colour a page](https://garabatia.com/colorear.html)** · **[Read the docs](docs/README.md)**
+
+<a href="https://garabatia.com"><img src="img/og.jpg" alt="Garabatia home page" width="720"></a>
+
+</div>
+
+---
+
+## What it is
+
+Garabatia is the home of **Garabatos / Scribbles**, a platform game where what you draw becomes part of the
+world, and of the book and films that tell its story. The hero is Lucas. The site is for children and their
+families: no accounts, no ads, no cookies, and it works offline once visited.
+
+## The magic
+
+| | |
 | --- | --- |
-| `/` | Home page: game, videos, book, characters, colouring pages, dedication |
-| `/en/` | The same pages in English, generated at build time |
-| `/colorear.html` | Colouring pages to fill in on screen (`?l=<id>`, 17 pages listed in `colorear/laminas.json`) |
-| `/carne.html` | Printable drawing licence, unlocked by the hidden stars |
-| `/legal.html` | Legal notice and privacy |
-| `/game/` | The game **Garabatos / Scribbles**, copied from [serbenda/garabatos](https://github.com/serbenda/garabatos) at build time |
-| `/colorear/` | Printable A4 colouring pages (PDF) and the line art used on screen |
+| 🖍️ **Bring the colours back** | On your first visit the cover is a pencil drawing. Scribble over it and the colour returns. |
+| 🌈 **Rainbows for Lucas** | Every rainbow drawn, page coloured or licence made adds one to a counter shared by everyone. |
+| ✨ **Lucas's sky** | Every rainbow becomes a star over the dedication; together they draw constellations. |
+| 🌙 **Night and day** | From 20:00 to 7:00 the cover turns into a night sky, and rainbows glow. |
+| 🎄 **Christmas** | From 1 December to 6 January, paper stars fall and Chispa wears a hat. |
+| ⭐ **Hidden stars** | Seven paper stars: five on the home page, one on the colouring page, one for catching Chispa. Find them all and print your drawing licence. |
+| 🎨 **Colouring pages** | 17 pages to colour on screen (paint bucket, pencil, zoom) or print as A4 PDFs. |
+| 🌍 **Two languages** | Spanish and English, sharing the language choice with the game. |
+
+## Architecture at a glance
+
+```mermaid
+flowchart LR
+  you([Visitor]) -->|DNS| cf[Cloudflare DNS]
+  you -->|pages, images, game| pages[GitHub Pages]
+  you -->|+1 rainbow| api[Worker<br/>api.garabatia.com]
+  api --> d1[(D1 · EU)]
+  you -->|cookieless| wa[Web Analytics]
+  repo[serbenda/garabatia] --> ci[GitHub Actions]
+  game[serbenda/garabatos] -->|game-updated| ci
+  ci -->|build + check + publish| pages
+```
+
+Full diagrams, every DNS record and every Cloudflare setting: **[docs/02-architecture.md](docs/02-architecture.md)**.
+
+| Layer | Technology |
+| --- | --- |
+| Pages | Plain HTML, CSS and JavaScript (no framework, no bundler) |
+| Hosting | GitHub Pages, deployed by GitHub Actions |
+| Domain and DNS | Porkbun (registrar) + Cloudflare (DNS, Email Routing, Web Analytics) |
+| Counter | Cloudflare Worker + D1 database in the EU |
+| Offline | Service worker (`sw.js`) |
+| Tooling | Python 3.12 (build, checks, images, PDFs), Node 22 (Worker tests), Playwright (browser tests) |
+
+## Quick start
+
+```bash
+git clone https://github.com/serbenda/garabatia.git
+git clone https://github.com/serbenda/garabatos.git   # the game, next to it
+cd garabatia
+make serve                                            # → http://localhost:8000
+```
+
+| Command | What it does |
+| --- | --- |
+| `make help` | list every command |
+| `make build` | assemble the published site in `_site/` (pages, English pages, game) |
+| `make serve` | build and serve on <http://localhost:8000> |
+| `make test` | unit tests: tools (Python) and the counter Worker (Node) |
+| `make check` | links, translations, privacy and accessibility checks |
+| `make e2e` | browser tests with Playwright |
+| `make images` | rebuild every derived image from `design/` |
+| `make pdfs` | rebuild every colouring PDF |
+
+Step-by-step setup: **[docs/04-local-development.md](docs/04-local-development.md)**.
+
+## Project structure
+
+```
+garabatia/
+├── index.html, colorear.html, carne.html, legal.html, 404.html   pages (Spanish = source)
+├── i18n/en.json          English texts; tools/build_en.py writes /en/ at build time
+├── css/site.css          all styles (table of contents at the top)
+├── js/                   one small module per feature
+│   ├── site.js           language, service worker, drawing rainbows on the cover
+│   ├── time.js           night (20:00–7:00) and Christmas classes
+│   ├── reveal.js         pencil cover → colour
+│   ├── magic.js          counter, toasts, hidden stars, Chispa, snow
+│   ├── sky.js            Lucas's sky and constellations
+│   ├── colorear.js       colouring tool
+│   └── carne.js          drawing licence
+├── colorear/             PDFs, line art and laminas.json (list of pages)
+├── img/ fonts/ icons/    published images, fonts (SIL OFL) and app icons
+├── design/               full-size image sources (not published)
+├── worker/               the counter: Cloudflare Worker, SQL schema, tests
+├── tools/                build, checks, images, add a colouring page
+├── tests/                Python unit tests and Playwright smoke tests
+├── docs/                 the complete guide
+└── .github/workflows/    Deploy, CI, Uptime
+```
 
 ## How it is published
 
-`tools/build_site.sh` assembles `_site/`: this repository, the English pages, and the game from
-`serbenda/garabatos` in `_site/game/` (without its `CNAME`, tests, tools and docs).
-`tools/check_site.py` then checks it. `.github/workflows/pages.yml` runs both and deploys to GitHub Pages.
-
-It runs on every push to `main`, by hand (*Actions › Deploy › Run workflow*), every 6 hours, and on a
-`repository_dispatch` of type `game-updated` that the game repository sends when its `main` changes.
+```
+push to main ─┐
+game updated ─┼─► Deploy: build _site/ ─► check_site.py ─► GitHub Pages ─► garabatia.com
+every 6 hours ┘                (site + /en/ + /game/)
+```
 
 | Workflow | When | What |
 | --- | --- | --- |
-| `pages.yml` (Deploy) | push to `main`, game update, every 6 h | builds, checks and publishes |
-| `ci.yml` (CI) | every pull request | builds and checks the site, Lighthouse report as an artifact |
-| `uptime.yml` (Uptime) | every 30 min | opens an issue labelled `web-caida` if a page fails, closes it when it is back |
+| **Deploy** (`pages.yml`) | push to `main`, game update, every 6 h, by hand | builds, checks and publishes |
+| **CI** (`ci.yml`) | every pull request | compiles, unit tests, build, checks, browser tests, Lighthouse |
+| **Uptime** (`uptime.yml`) | every 30 min | opens an issue labelled `web-caida` if a page fails; closes it when it is back |
 
-The custom domain is set in *Settings › Pages*; with an Actions deployment no `CNAME` file is needed.
+Work happens on `development`; changes reach `main` only through a reviewed pull request with green CI.
+Details, rollback and what to do when CI is red: **[docs/08-deployment-ci.md](docs/08-deployment-ci.md)**.
 
-## Languages
+## Add a colouring page
 
-The Spanish pages are the source. Every translatable element carries a `data-i18n` key and
-`i18n/en.json` holds its English text; `tools/build_en.py` writes the English pages to `en/`
-(the workflow runs it on every deploy, and `en/` is not committed). Run it locally to preview:
-`python3 tools/build_en.py`.
+```bash
+python3 tools/add_sheet.py drawing.png mago "El mago" "The wizard"
+```
 
-The language is stored under the `garabatos-lang` key, the same one the game uses, so both open in
-the same language. A first visit from a browser that is not in Spanish goes to `/en/` once.
+One command writes the on-screen line art, the thumbnail and the A4 PDF, and lists the page in
+`colorear/laminas.json`. More in **[docs/09-content.md](docs/09-content.md)**.
 
-## Privacy and security
+## Privacy
 
-No cookies and no ads. The fonts (`fonts/`, SIL OFL) and images are served from this repository.
-Visits are counted with Cloudflare Web Analytics (cookieless beacon), the only thing loaded from
-another site. Every page carries a Content-Security-Policy that allows nothing else. What visitors
-draw or colour stays in their browser.
+- No cookies, no ads, no accounts, no forms.
+- Fonts and images are served from this repository; the only outside hosts are Cloudflare's analytics beacon
+  and the counter API, and every page has a Content-Security-Policy that allows nothing else.
+- What visitors draw or colour never leaves their browser.
+- The counter stores a daily hash of the connection, never the IP, and deletes it the next day.
 
-`sw.js` keeps the site working offline once visited; it never touches `/game/`, which updates on its own.
+Full data inventory: **[docs/10-privacy-security.md](docs/10-privacy-security.md)**.
 
-## Rainbows for Lucas, day and night, stars
+## Documentation
 
-- `worker/` is the counter behind “rainbows for Lucas”: a Cloudflare Worker at `https://api.garabatia.com/arcoiris`
-  with a D1 database (`garabatia`, EU jurisdiction). It keeps the total and, for one day, an anonymous hash per
-  connection to cap abuse at 40 a day. The live Worker (`garabatia-api`) was set up in the Cloudflare dashboard;
-  `worker/wrangler.toml` lets you redeploy it with wrangler. The page shows the number once it passes 100.
-- `js/time.js` switches the cover to the night sky from 20:00 to 7:00 on the visitor's clock; the star in the sky
-  leads to the dedication.
-- `js/reveal.js`: on the first visit the cover is a pencil drawing (`img/lapiz-*.webp`) and drawing over it brings the colour back.
-- `js/sky.js`: each counted rainbow is a star over the dedication; stars complete constellations at 50, 200, 500 and 1,500.
-- Christmas (1 December to 6 January, set in `js/time.js`): falling paper stars and Chispa's hat.
-- `js/magic.js`: Chispa flies past now and then; seven paper stars (five on the home page, one on the colouring
-  page, one for catching Chispa) unlock `carne.html`, a drawing licence drawn on the visitor's screen.
+The **[complete guide](docs/README.md)** explains everything about the site, so that anyone with basic web
+skills can maintain it.
 
-## Adding a colouring page
+| | | |
+| --- | --- | --- |
+| [1. Overview](docs/01-overview.md) | [6. Domain, DNS and HTTPS](docs/06-domain-dns-https.md) | [11. Operations runbook](docs/11-operations-runbook.md) |
+| [2. Architecture](docs/02-architecture.md) | [7. Cloudflare services](docs/07-cloudflare-services.md) | [12. Decisions](docs/12-decisions.md) |
+| [3. Repository](docs/03-repository.md) | [8. Deployment and CI](docs/08-deployment-ci.md) | [13. Rebuild from scratch](docs/13-rebuild-from-scratch.md) |
+| [4. Local development](docs/04-local-development.md) | [9. Content](docs/09-content.md) | |
+| [5. Features](docs/05-features.md) | [10. Privacy and security](docs/10-privacy-security.md) | |
 
-    python3 tools/add_sheet.py drawing.png mago "El mago" "The wizard"
+## Contact
 
-Writes the overlay (`colorear/lineas/`), thumbnail, original (`colorear/originales/`, not published) and the
-A4 PDF with the logo and title, and adds the page to `colorear/laminas.json`, which the colouring page reads.
-The home page shows four pages and links to the rest. `python3 tools/add_sheet.py --pdfs` rebuilds every PDF.
-Use a clean black-and-white line drawing with closed shapes, so the paint bucket fills each area.
-
-## Working on it
-
-Plain HTML, CSS and JavaScript; the only build step is the English pages. `make help` lists the tasks: `make serve` (build and serve at <http://localhost:8000>), `make test`, `make check`, `make e2e`. The `/game/` link only works once deployed. See [docs/04-local-development.md](docs/04-local-development.md).
-
-Changes go to `development` and reach `main` through a pull request.
+Families who want to send a drawing or a message: **hola@garabatia.com**.
 
 ## Rights
 
-Story, characters and artwork © 2026 the family friends of Lucas, published with his family's permission. All rights reserved.
+Story, characters and artwork © 2026 the family friends of Lucas, published with his family's permission.
+All rights reserved. Fonts under the SIL Open Font License (see `fonts/`).
+
+<div align="center"><sub>Made with 🌈 for Lucas</sub></div>
