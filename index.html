@@ -3,22 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Garabatia · Un mundo que se dibuja</title>
-  <meta name="description" content="Garabatia: el juego gratuito Garabatos, películas, un libro ilustrado y láminas para colorear. Un mundo de colores dedicado a Lucas.">
-  <meta name="theme-color" content="#6b3a86">
-  <link rel="canonical" href="https://garabatia.com/">
+  <title data-i18n="meta.title">Garabatia · Un mundo que se dibuja</title>
+  <meta name="description" content="Garabatia: el juego gratuito Garabatos, películas, un libro ilustrado y láminas para colorear. Un mundo de colores dedicado a Lucas." data-i18n-content="meta.description">
+  <meta name="theme-color" content="#5b2e74">
+  <link rel="canonical" href="https://garabatia.com/" data-en-href="https://garabatia.com/en/">
+  <link rel="alternate" hreflang="es" href="https://garabatia.com/">
+  <link rel="alternate" hreflang="en" href="https://garabatia.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://garabatia.com/">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://garabatia.com/">
+  <meta property="og:url" content="https://garabatia.com/" data-en-content="https://garabatia.com/en/">
+  <meta property="og:locale" content="es_ES" data-en-content="en_GB">
   <meta property="og:title" content="Garabatia">
-  <meta property="og:description" content="Un mundo que se dibuja: juego gratuito, películas, libro y láminas para colorear.">
+  <meta property="og:description" content="Un mundo que se dibuja: juego gratuito, películas, libro y láminas para colorear." data-i18n-content="meta.og">
   <meta property="og:image" content="https://garabatia.com/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=Young+Serif&display=swap">
+  <link rel="preload" href="fonts/ComicRelief-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/YoungSerif-Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -26,8 +29,8 @@
 
   <header class="top">
     <div class="wrap">
-      <a class="logo" href="./" aria-label="Garabatia"><img src="img/logo.webp" alt="Garabatia" width="141" height="52"></a>
-      <nav class="menu" aria-label="Secciones">
+      <a class="logo" href="./" aria-label="Garabatia"><img src="img/logo-300.webp" alt="Garabatia" width="141" height="52"></a>
+      <nav class="menu" aria-label="Secciones" data-i18n-aria="nav.label">
         <a href="#juego" data-i18n="nav.play">Jugar</a>
         <a href="#videos" data-i18n="nav.videos">Vídeos</a>
         <a href="#libro" data-i18n="nav.book">Libro</a>
@@ -35,8 +38,8 @@
         <a href="#colorear" data-i18n="nav.colour">Colorear</a>
         <a href="#lucas" data-i18n="nav.lucas">Para Lucas</a>
         <div class="lang" role="group" aria-label="Idioma / Language">
-          <button type="button" data-lang="es" aria-pressed="true">ES</button>
-          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <a href="./" data-lang="es" hreflang="es" lang="es" aria-current="true">ES</a>
+          <a href="en/" data-lang="en" hreflang="en" lang="en">EN</a>
         </div>
       </nav>
     </div>
@@ -45,16 +48,18 @@
 
   <main>
     <div class="hero">
-      <img src="img/portada.webp" alt="" fetchpriority="high">
+      <img src="img/portada-1280.webp" srcset="img/portada-960.webp 960w, img/portada-1280.webp 1280w, img/portada.webp 1920w" sizes="100vw" alt="" fetchpriority="high">
+      <canvas class="sketch" aria-hidden="true"></canvas>
       <div class="wrap">
         <div class="hero-card">
           <h1><img src="img/logo.webp" alt="Garabatia" width="440" height="162"></h1>
           <p data-i18n="hero.text">Un mundo donde todo lo que dibujas cobra vida. Juega, mira sus historias y colorea con sus amigos.</p>
           <div class="btns">
             <a class="btn btn-sun" href="game/" data-i18n="hero.play">Jugar ahora</a>
-            <a class="btn btn-line" href="#videos" data-i18n="hero.watch">Ver la película</a>
+            <a class="btn btn-line" href="#colorear" data-i18n="hero.colour">Colorear</a>
           </div>
         </div>
+        <button type="button" class="draw-toggle" aria-pressed="false" data-i18n="hero.draw">Dibuja un arcoíris aquí</button>
       </div>
     </div>
 
@@ -71,7 +76,7 @@
           </ul>
           <div class="btns"><a class="btn btn-plum" href="game/" data-i18n="game.cta">Empezar a jugar</a></div>
         </div>
-        <a href="game/" aria-label="Jugar a Garabatos" data-i18n-aria="game.aria"><img class="shot" src="img/juego.webp" alt="Pantalla de inicio del juego Garabatos" data-i18n-alt="game.alt" loading="lazy"></a>
+        <a href="game/" aria-label="Jugar a Garabatos" data-i18n-aria="game.aria"><img class="shot" src="img/juego-640.webp" srcset="img/juego-640.webp 640w, img/juego.webp 1280w" sizes="(min-width: 960px) 540px, 100vw" data-en-src="img/juego-en-640.webp" data-en-srcset="img/juego-en-640.webp 640w, img/juego-en.webp 1280w" alt="Pantalla de inicio del juego Garabatos" data-i18n-alt="game.alt" width="640" height="360" loading="lazy"></a>
       </div>
     </section>
 
@@ -81,17 +86,17 @@
         <p class="lead" data-i18n="videos.text">Historias de Garabatia para ver en familia.</p>
         <div class="grid3">
           <article class="video">
-            <div class="thumb"><img src="img/video-pelicula.webp" alt="" loading="lazy"><span class="soon" data-i18n="soon">Muy pronto</span></div>
+            <div class="thumb"><img src="img/video-pelicula-480.webp" srcset="img/video-pelicula-480.webp 480w, img/video-pelicula.webp 900w" sizes="(min-width: 960px) 360px, 100vw" alt="" width="480" height="270" loading="lazy"><span class="soon" data-i18n="soon">Muy pronto</span></div>
             <h3 data-i18n="videos.v1">La película · 5 min</h3>
             <p data-i18n="videos.v1t">Garabato sube a la torre con sus amigos para devolver los colores.</p>
           </article>
           <article class="video">
-            <div class="thumb"><img src="img/video-precuela.webp" alt="" loading="lazy"><span class="soon" data-i18n="soon">Muy pronto</span></div>
+            <div class="thumb"><img src="img/video-precuela-480.webp" srcset="img/video-precuela-480.webp 480w, img/video-precuela.webp 900w" sizes="(min-width: 960px) 360px, 100vw" alt="" width="480" height="270" loading="lazy"><span class="soon" data-i18n="soon">Muy pronto</span></div>
             <h3 data-i18n="videos.v2">Antes de la torre · 2 min</h3>
             <p data-i18n="videos.v2t">Cómo nació Garabatia, el primer garabato y el primer arcoíris.</p>
           </article>
           <article class="video">
-            <div class="thumb"><img src="img/video-dormir.webp" alt="" loading="lazy"><span class="soon" data-i18n="soon">Muy pronto</span></div>
+            <div class="thumb"><img src="img/video-dormir-480.webp" srcset="img/video-dormir-480.webp 480w, img/video-dormir.webp 900w" sizes="(min-width: 960px) 360px, 100vw" alt="" width="480" height="270" loading="lazy"><span class="soon" data-i18n="soon">Muy pronto</span></div>
             <h3 data-i18n="videos.v3">Cuentos para dormir · 3 min</h3>
             <p data-i18n="videos.v3t">Historias tranquilas para cerrar los ojos bajo las estrellas de papel.</p>
           </article>
@@ -102,7 +107,7 @@
 
     <section id="libro" class="white">
       <div class="wrap split">
-        <img class="book" src="img/libro-es.webp" data-src-en="img/libro-en.webp" alt="Portada del libro Garabatia" data-i18n-alt="book.alt" loading="lazy">
+        <img class="book" src="img/libro-es-440.webp" srcset="img/libro-es-440.webp 440w, img/libro-es.webp 800w" sizes="(min-width: 960px) 440px, 90vw" data-en-src="img/libro-en-440.webp" data-en-srcset="img/libro-en-440.webp 440w, img/libro-en.webp 800w" alt="Portada del libro Garabatia" data-i18n-alt="book.alt" width="440" height="440" loading="lazy">
         <div class="stack">
           <h2 data-i18n="book.title">El libro ilustrado</h2>
           <p class="lead" data-i18n="book.text">La historia de Garabato en un cuento de 32 páginas para leer juntos antes de dormir. En español y en inglés.</p>
@@ -115,15 +120,15 @@
       <div class="wrap stack">
         <h2 data-i18n="friends.title">Los amigos de Garabatia</h2>
         <ul class="friends">
-          <li style="--c:var(--violet)"><img src="img/pj-garabato.webp" alt="" loading="lazy"><h3 data-i18n="pj.garabato.n">Garabato</h3><p data-i18n="pj.garabato">Lo llena todo de colores. Hoy es el guardián de Garabatia.</p></li>
-          <li style="--c:var(--red)"><img src="img/pj-valiente.webp" alt="" loading="lazy"><h3 data-i18n="pj.valiente.n">La valiente</h3><p data-i18n="pj.valiente">Siempre va delante.</p></li>
-          <li style="--c:var(--orange)"><img src="img/pj-coleta.webp" alt="" loading="lazy"><h3 data-i18n="pj.coleta.n">La de la coleta</h3><p data-i18n="pj.coleta">Con ella, hasta las setas se ríen.</p></li>
-          <li style="--c:var(--blue)"><img src="img/pj-sonadora.webp" alt="" loading="lazy"><h3 data-i18n="pj.sonadora.n">La soñadora</h3><p data-i18n="pj.sonadora">Sabe el nombre de cada estrella.</p></li>
-          <li style="--c:var(--yellow)"><img src="img/pj-farolillo.webp" alt="" loading="lazy"><h3 data-i18n="pj.farolillo.n">El del farolillo</h3><p data-i18n="pj.farolillo">Con él, la noche se llena de estrellas.</p></li>
-          <li style="--c:var(--green)"><img src="img/pj-hermano.webp" alt="" loading="lazy"><h3 data-i18n="pj.hermano.n">El hermano</h3><p data-i18n="pj.hermano">El de los dinosaurios. Juntos, como siempre.</p></li>
-          <li style="--c:var(--red)"><img src="img/pj-pequena.webp" alt="" loading="lazy"><h3 data-i18n="pj.pequena.n">La pequeña</h3><p data-i18n="pj.pequena">Hace ronronear al dragón de papel.</p></li>
-          <li style="--c:var(--orange)"><img src="img/pj-bebe.webp" alt="" loading="lazy"><h3 data-i18n="pj.bebe.n">El bebé</h3><p data-i18n="pj.bebe">El primero en señalar las estrellas.</p></li>
-          <li style="--c:var(--blue)"><img src="img/pj-chispa.webp" alt="" loading="lazy"><h3>Chispa</h3><p data-i18n="pj.chispa">Un pajarito de papel nacido de un arcoíris.</p></li>
+          <li style="--c:var(--violet)"><img src="img/pj-garabato.webp" alt="" width="150" height="150" loading="lazy"><h3 data-i18n="pj.garabato.n">Garabato</h3><p data-i18n="pj.garabato">Lo llena todo de colores. Hoy es el guardián de Garabatia.</p></li>
+          <li style="--c:var(--red)"><img src="img/pj-valiente.webp" alt="" width="150" height="150" loading="lazy"><h3 data-i18n="pj.valiente.n">La valiente</h3><p data-i18n="pj.valiente">Siempre va delante.</p></li>
+          <li style="--c:var(--orange)"><img src="img/pj-coleta.webp" alt="" width="150" height="150" loading="lazy"><h3 data-i18n="pj.coleta.n">La de la coleta</h3><p data-i18n="pj.coleta">Con ella, hasta las setas se ríen.</p></li>
+          <li style="--c:var(--blue)"><img src="img/pj-sonadora.webp" alt="" width="150" height="150" loading="lazy"><h3 data-i18n="pj.sonadora.n">La soñadora</h3><p data-i18n="pj.sonadora">Sabe el nombre de cada estrella.</p></li>
+          <li style="--c:var(--yellow)"><img src="img/pj-farolillo.webp" alt="" width="150" height="150" loading="lazy"><h3 data-i18n="pj.farolillo.n">El del farolillo</h3><p data-i18n="pj.farolillo">Con él, la noche se llena de estrellas.</p></li>
+          <li style="--c:var(--green)"><img src="img/pj-hermano.webp" alt="" width="150" height="150" loading="lazy"><h3 data-i18n="pj.hermano.n">El hermano</h3><p data-i18n="pj.hermano">El de los dinosaurios. Juntos, como siempre.</p></li>
+          <li style="--c:var(--red)"><img src="img/pj-pequena.webp" alt="" width="150" height="150" loading="lazy"><h3 data-i18n="pj.pequena.n">La pequeña</h3><p data-i18n="pj.pequena">Hace ronronear al dragón de papel.</p></li>
+          <li style="--c:var(--orange)"><img src="img/pj-bebe.webp" alt="" width="150" height="150" loading="lazy"><h3 data-i18n="pj.bebe.n">El bebé</h3><p data-i18n="pj.bebe">El primero en señalar las estrellas.</p></li>
+          <li style="--c:var(--blue)"><img src="img/pj-chispa.webp" alt="" width="150" height="150" loading="lazy"><h3>Chispa</h3><p data-i18n="pj.chispa">Un pajarito de papel nacido de un arcoíris.</p></li>
         </ul>
       </div>
     </section>
@@ -131,21 +136,21 @@
     <section id="colorear" class="white">
       <div class="wrap stack">
         <h2 data-i18n="colour.title">Láminas para colorear</h2>
-        <p class="lead" data-i18n="colour.text">Descárgalas, imprímelas en A4 y llénalas de colores.</p>
+        <p class="lead" data-i18n="colour.text">Coloréalas aquí mismo tocando cada zona, o imprímelas en A4.</p>
         <div class="sheets">
-          <article class="sheet"><img src="img/colorear-garabato.webp" alt="" loading="lazy"><div><h3 data-i18n="pj.garabato.n">Garabato</h3><a class="btn btn-plum btn-small" href="colorear/garabatia-colorear-garabato.pdf" download data-i18n="print">Imprimir</a></div></article>
-          <article class="sheet"><img src="img/colorear-dragon.webp" alt="" loading="lazy"><div><h3 data-i18n="colour.dragon">El dragón de papel</h3><a class="btn btn-plum btn-small" href="colorear/garabatia-colorear-dragon.pdf" download data-i18n="print">Imprimir</a></div></article>
-          <article class="sheet"><img src="img/colorear-torre.webp" alt="" loading="lazy"><div><h3 data-i18n="colour.tower">La torre</h3><a class="btn btn-plum btn-small" href="colorear/garabatia-colorear-torre.pdf" download data-i18n="print">Imprimir</a></div></article>
-          <article class="sheet"><img src="img/colorear-amigos.webp" alt="" loading="lazy"><div><h3 data-i18n="colour.friends">Todos los amigos</h3><a class="btn btn-plum btn-small" href="colorear/garabatia-colorear-amigos.pdf" download data-i18n="print">Imprimir</a></div></article>
+          <article class="sheet"><a href="colorear.html?l=garabato" class="sheet-img" tabindex="-1"><img src="img/colorear-garabato.webp" alt="" width="300" height="300" loading="lazy"></a><h3 data-i18n="pj.garabato.n">Garabato</h3><div><a class="btn btn-plum btn-small" href="colorear.html?l=garabato" data-i18n="colour.here">Colorear aquí</a><a class="btn btn-line btn-small" href="colorear/garabatia-colorear-garabato.pdf" download data-i18n="print">Imprimir</a></div></article>
+          <article class="sheet"><a href="colorear.html?l=dragon" class="sheet-img" tabindex="-1"><img src="img/colorear-dragon.webp" alt="" width="300" height="300" loading="lazy"></a><h3 data-i18n="colour.dragon">El dragón de papel</h3><div><a class="btn btn-plum btn-small" href="colorear.html?l=dragon" data-i18n="colour.here">Colorear aquí</a><a class="btn btn-line btn-small" href="colorear/garabatia-colorear-dragon.pdf" download data-i18n="print">Imprimir</a></div></article>
+          <article class="sheet"><a href="colorear.html?l=torre" class="sheet-img" tabindex="-1"><img src="img/colorear-torre.webp" alt="" width="300" height="300" loading="lazy"></a><h3 data-i18n="colour.tower">La torre</h3><div><a class="btn btn-plum btn-small" href="colorear.html?l=torre" data-i18n="colour.here">Colorear aquí</a><a class="btn btn-line btn-small" href="colorear/garabatia-colorear-torre.pdf" download data-i18n="print">Imprimir</a></div></article>
+          <article class="sheet"><a href="colorear.html?l=amigos" class="sheet-img" tabindex="-1"><img src="img/colorear-amigos.webp" alt="" width="300" height="300" loading="lazy"></a><h3 data-i18n="colour.friends">Todos los amigos</h3><div><a class="btn btn-plum btn-small" href="colorear.html?l=amigos" data-i18n="colour.here">Colorear aquí</a><a class="btn btn-line btn-small" href="colorear/garabatia-colorear-amigos.pdf" download data-i18n="print">Imprimir</a></div></article>
         </div>
       </div>
     </section>
 
     <section id="lucas" class="lucas">
-      <img src="img/lucas.webp" alt="" loading="lazy">
+      <img src="img/lucas-800.webp" srcset="img/lucas-800.webp 800w, img/lucas.webp 1600w" sizes="100vw" alt="" loading="lazy">
       <div class="wrap">
         <p data-i18n="lucas.text">Lucas, cada vez que veamos un arcoíris sabremos que estás dibujando. Te queremos.</p>
-        <img class="firma" src="img/firma-es.webp" data-src-en="img/firma-en.webp" alt="Tus amigos de familia" data-i18n-alt="lucas.sign" loading="lazy">
+        <img class="firma" src="img/firma-es-560.webp" srcset="img/firma-es-560.webp 560w, img/firma-es.webp 1100w" sizes="(min-width: 600px) 520px, 90vw" data-en-src="img/firma-en-560.webp" data-en-srcset="img/firma-en-560.webp 560w, img/firma-en.webp 1100w" alt="Tus amigos de familia" data-i18n-alt="lucas.sign" width="520" height="138" loading="lazy">
       </div>
     </section>
   </main>
@@ -154,13 +159,13 @@
   <footer>
     <div class="wrap">
       <div><strong>Garabatia</strong><span data-i18n="footer.made">Hecho con cariño por sus amigos de familia · © 2026</span></div>
-      <nav aria-label="Pie">
+      <nav aria-label="Pie" data-i18n-aria="footer.label">
         <a href="game/" data-i18n="nav.play">Jugar</a>
-        <a href="#videos" data-i18n="nav.videos">Vídeos</a>
         <a href="#colorear" data-i18n="nav.colour">Colorear</a>
+        <a href="legal.html" data-i18n="footer.legal">Aviso legal y privacidad</a>
       </nav>
     </div>
   </footer>
-  <script src="js/i18n.js"></script>
+  <script src="js/site.js"></script>
 </body>
 </html>

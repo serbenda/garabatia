@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="paint.meta">Colorear · Garabatia</title>
+  <meta name="description" content="Colorea las láminas de Garabatia en el móvil, la tablet o el ordenador." data-i18n-content="paint.description">
+  <meta name="theme-color" content="#5b2e74">
+  <link rel="canonical" href="https://garabatia.com/colorear.html" data-en-href="https://garabatia.com/en/colorear.html">
+  <link rel="alternate" hreflang="es" href="https://garabatia.com/colorear.html">
+  <link rel="alternate" hreflang="en" href="https://garabatia.com/en/colorear.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="paint-page">
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./" aria-label="Garabatia"><img src="img/logo-300.webp" alt="Garabatia" width="141" height="52"></a>
+      <nav class="menu" aria-label="Secciones" data-i18n-aria="nav.label">
+        <a href="./" data-i18n="nav.home">Inicio</a>
+        <a href="game/" data-i18n="nav.play">Jugar</a>
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <a href="colorear.html" data-lang="es" hreflang="es" lang="es" aria-current="true" data-keep-query>ES</a>
+          <a href="en/colorear.html" data-lang="en" hreflang="en" lang="en" data-keep-query>EN</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <div class="rainbow" aria-hidden="true"></div>
+
+  <main class="paint">
+    <div class="wrap">
+      <h1 class="paint-title" data-i18n="paint.title">Colorea Garabatia</h1>
+      <p class="paint-help" data-i18n="paint.help">Elige un color y toca una zona del dibujo para rellenarla.</p>
+
+      <div class="paint-layout">
+        <div class="paint-board">
+          <canvas id="fill" width="800" height="800" aria-label="Lámina para colorear" data-i18n-aria="paint.canvas" role="img"></canvas>
+          <img id="lines" alt="" width="800" height="800">
+        </div>
+
+        <div class="paint-tools">
+          <fieldset class="palette">
+            <legend data-i18n="paint.colours">Colores</legend>
+            <div class="swatches"></div>
+          </fieldset>
+          <div class="paint-actions">
+            <button type="button" class="btn btn-line btn-small" data-act="undo" data-i18n="paint.undo">Deshacer</button>
+            <button type="button" class="btn btn-line btn-small" data-act="clear" data-i18n="paint.clear">Empezar de nuevo</button>
+            <button type="button" class="btn btn-plum btn-small" data-act="save" data-i18n="paint.save">Guardar dibujo</button>
+            <a class="btn btn-line btn-small" id="pdf" href="colorear/garabatia-colorear-garabato.pdf" download data-i18n="paint.pdf">Lámina en PDF</a>
+          </div>
+          <fieldset class="picker">
+            <legend data-i18n="paint.sheets">Láminas</legend>
+            <div class="picker-list">
+              <a href="?l=garabato" data-sheet="garabato"><img src="img/colorear-garabato.webp" alt="Garabato" data-i18n-alt="pj.garabato.n" width="80" height="80"></a>
+              <a href="?l=dragon" data-sheet="dragon"><img src="img/colorear-dragon.webp" alt="El dragón de papel" data-i18n-alt="colour.dragon" width="80" height="80"></a>
+              <a href="?l=torre" data-sheet="torre"><img src="img/colorear-torre.webp" alt="La torre" data-i18n-alt="colour.tower" width="80" height="80"></a>
+              <a href="?l=amigos" data-sheet="amigos"><img src="img/colorear-amigos.webp" alt="Todos los amigos" data-i18n-alt="colour.friends" width="80" height="80"></a>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <p class="note" data-i18n="paint.private">Tu dibujo se queda en este dispositivo: no se envía a ningún sitio.</p>
+    </div>
+  </main>
+
+  <div class="rainbow" aria-hidden="true"></div>
+  <footer>
+    <div class="wrap">
+      <div><strong>Garabatia</strong><span data-i18n="footer.made">Hecho con cariño por sus amigos de familia · © 2026</span></div>
+      <nav aria-label="Pie" data-i18n-aria="footer.label">
+        <a href="./" data-i18n="nav.home">Inicio</a>
+        <a href="legal.html" data-i18n="footer.legal">Aviso legal y privacidad</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+  <script src="js/colorear.js"></script>
+</body>
+</html>

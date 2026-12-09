@@ -5,8 +5,11 @@ The website of [garabatia.com](https://garabatia.com): a world where everything 
 | Path | What it is |
 | --- | --- |
 | `/` | Home page: game, videos, book, characters, colouring pages, dedication |
+| `/en/` | The same pages in English, generated at build time |
+| `/colorear.html` | Colouring pages to fill in on screen (`?l=garabato`, `dragon`, `torre`, `amigos`) |
+| `/legal.html` | Legal notice and privacy |
 | `/game/` | The game **Garabatos / Scribbles**, copied from [serbenda/garabatos](https://github.com/serbenda/garabatos) at build time |
-| `/colorear/` | Printable A4 colouring pages (PDF) |
+| `/colorear/` | Printable A4 colouring pages (PDF) and the line art used on screen |
 
 ## How it is published
 
@@ -18,11 +21,22 @@ The custom domain is set in *Settings › Pages*; with an Actions deployment no 
 
 ## Languages
 
-Spanish is written in `index.html`; English lives in `js/i18n.js`. The choice is stored under the `garabatos-lang` key, the same one the game uses, so both open in the same language.
+The Spanish pages are the source. Every translatable element carries a `data-i18n` key and
+`i18n/en.json` holds its English text; `tools/build_en.py` writes the English pages to `en/`
+(the workflow runs it on every deploy, and `en/` is not committed). Run it locally to preview:
+`python3 tools/build_en.py`.
+
+The language is stored under the `garabatos-lang` key, the same one the game uses, so both open in
+the same language. A first visit from a browser that is not in Spanish goes to `/en/` once.
+
+## Privacy
+
+No cookies, no analytics, nothing loaded from other sites: the fonts (`fonts/`, SIL OFL) and
+images are served from this repository. What visitors draw or colour stays in their browser.
 
 ## Working on it
 
-Plain HTML, CSS and JavaScript, no build step. Serve the folder locally, for example `python3 -m http.server`, and open <http://localhost:8000>. The `/game/` link only works once deployed.
+Plain HTML, CSS and JavaScript; the only build step is the English pages. Serve the folder locally, for example `python3 -m http.server`, and open <http://localhost:8000>. The `/game/` link only works once deployed.
 
 Changes go to `development` and reach `main` through a pull request.
 
