@@ -18,14 +18,30 @@ jobs:
         with:
           repository: serbenda/garabatos
           path: _game
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test tools
+        run: |
+          pip install pillow numpy img2pdf playwright
+          python -m playwright install --with-deps chromium
       - name: Scripts compile
         run: |
-          python3 -m py_compile tools/*.py
-          for f in js/*.js sw.js; do node --check "$f"; done
+          python -m py_compile tools/*.py tests/*.py
+          for f in js/*.js sw.js worker/contador.js; do node --check "$f"; done
+      - name: Unit tests (tools and counter Worker)
+        run: |
+          python -m unittest discover -s tests -v
+          node --test worker/contador.test.mjs
       - name: Assemble site
         run: tools/build_site.sh _game pr
       - name: Links, translations, privacy and accessibility basics
-        run: python3 tools/check_site.py _site
+        run: python tools/check_site.py _site
+      - name: Browser smoke test
+        run: python tests/e2e_smoke.py _site
       - name: Lighthouse (report)
         uses: treosh/lighthouse-ci-action@v12
         with:

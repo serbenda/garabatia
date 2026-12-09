@@ -2,3 +2,4 @@ _site/
 _game/
 .DS_Store
 en/
+__pycache__/
