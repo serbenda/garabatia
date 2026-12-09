@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://garabatia.com/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://garabatia.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://garabatia.com/en/"/></url>
+  <url><loc>https://garabatia.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://garabatia.com/"/></url>
+  <url><loc>https://garabatia.com/colorear.html</loc></url>
+  <url><loc>https://garabatia.com/en/colorear.html</loc></url>
   <url><loc>https://garabatia.com/game/</loc></url>
+  <url><loc>https://garabatia.com/legal.html</loc></url>
+  <url><loc>https://garabatia.com/en/legal.html</loc></url>
 </urlset>
