@@ -65,9 +65,10 @@ draw or colour stays in their browser.
 
     python3 tools/add_sheet.py drawing.png mago "El mago" "The wizard"
 
-Writes the overlay, thumbnail and A4 PDF, adds the page to `colorear/laminas.json`, a card to
-`index.html` and the English name to `i18n/en.json`. Use a clean black-and-white line drawing with
-closed shapes, so the paint bucket fills each area.
+Writes the overlay (`colorear/lineas/`), thumbnail, original (`colorear/originales/`, not published) and the
+A4 PDF with the logo and title, and adds the page to `colorear/laminas.json`, which the colouring page reads.
+The home page shows four pages and links to the rest. `python3 tools/add_sheet.py --pdfs` rebuilds every PDF.
+Use a clean black-and-white line drawing with closed shapes, so the paint bucket fills each area.
 
 ## Working on it
 

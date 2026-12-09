@@ -94,6 +94,7 @@
       var im = document.createElement('img');
       im.src = new URL('img/colorear-' + s.id + '.webp', root).href;
       im.alt = EN ? s.en : s.es;
+      a.title = im.alt;
       im.width = im.height = 80;
       a.appendChild(im);
       a.addEventListener('click', function (e) {

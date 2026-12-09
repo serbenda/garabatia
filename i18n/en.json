@@ -118,5 +118,6 @@
   "card.save": "Save licence",
   "card.print": "Print licence",
   "card.private": "Your name is only used to draw the licence on your screen: it is not stored or sent anywhere.",
-  "legal.counter": "The “rainbows for Lucas” counter adds one each time someone draws a rainbow on the home page, saves or prints a colouring page or makes their licence. Only that “+1” is sent. So that nobody can inflate it, the server (Cloudflare, in the European Union) keeps an anonymous fingerprint of the connection for one day, calculated so that your IP address cannot be worked out from it."
+  "legal.counter": "The “rainbows for Lucas” counter adds one each time someone draws a rainbow on the home page, saves or prints a colouring page or makes their licence. Only that “+1” is sent. So that nobody can inflate it, the server (Cloudflare, in the European Union) keeps an anonymous fingerprint of the connection for one day, calculated so that your IP address cannot be worked out from it.",
+  "colour.all": "See all the pages"
 }
