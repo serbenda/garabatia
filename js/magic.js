@@ -15,6 +15,7 @@
     all: 'You found all seven stars!',
     card: 'Get your drawing licence',
     chispa: 'Catch Chispa',
+    progress: function (n) { return n + ' of ' + STARS + ' found'; },
     yours: 'Your rainbow is now a star in Lucas’s sky ✦',
     skyMany: function (n) { return n.toLocaleString('en-GB') + ' stars are shining in Lucas’s sky'; },
     skyFew: 'Every rainbow you draw lights a star in Lucas’s sky'
@@ -26,6 +27,7 @@
     all: '¡Has encontrado las siete estrellas!',
     card: 'Consigue tu carné de dibujante',
     chispa: 'Atrapa a Chispa',
+    progress: function (n) { return 'llevas ' + n + ' de ' + STARS; },
     yours: 'Tu arcoíris ya es una estrella en el cielo de Lucas ✦',
     skyMany: function (n) { return 'Ya brillan ' + n.toLocaleString('es-ES') + ' estrellas en el cielo de Lucas'; },
     skyFew: 'Cada arcoíris que dibujas enciende una estrella en el cielo de Lucas'
@@ -98,7 +100,15 @@
     if (el) el.classList.add('got');
     if (list.length >= STARS) toast(T.all, T.card);
     else toast(T.found(list.length));
+    progress();
   }
+  function progress() {
+    var n = found().length;
+    Array.prototype.forEach.call(document.querySelectorAll('.secret-progress'), function (el) {
+      el.textContent = '★'.repeat(n) + '☆'.repeat(STARS - n) + '  ' + T.progress(n);
+    });
+  }
+  progress();
   Array.prototype.forEach.call(document.querySelectorAll('.star[data-star]'), function (b) {
     var n = +b.dataset.star;
     if (found().indexOf(n) >= 0) b.classList.add('got');

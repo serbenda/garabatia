@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 — 2026-12-09
+- “Secrets of Garabatia” section on the home page: what the rainbows, the stars, the night and Chispa mean.
+- Complete documentation in `docs/`: architecture diagrams, DNS and Cloudflare setup step by step, deployment, content, privacy, runbook, decisions and a rebuild checklist.
+- Image sources in `design/` and `tools/make_images.py`; unit tests, browser smoke tests and a `Makefile`; tests run in CI.
+
 ## 1.2.0 — 2026-12-09
 - “Bring the colours back”: on the first visit the cover is a pencil drawing and the visitor's strokes bring its colour back; Chispa says thanks.
 - Lucas's sky: every rainbow is a star over the dedication, and together they complete constellations (a rainbow, Chispa, the pencil, Garabato); your own stars glow brighter.

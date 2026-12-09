@@ -117,6 +117,14 @@
   canvas.addEventListener('pointerup', end);
   canvas.addEventListener('pointercancel', end);
 
+  var drawNow = document.querySelector('#secretos .secret-link[href="#"]');
+  if (drawNow) {
+    drawNow.addEventListener('click', function (e) {
+      e.preventDefault();
+      hero.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' });
+      if (toggle && !hero.classList.contains('drawing')) toggle.click();
+    });
+  }
   if (toggle) {
     toggle.addEventListener('click', function () {
       var on = !hero.classList.contains('drawing');

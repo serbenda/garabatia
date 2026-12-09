@@ -119,5 +119,19 @@
   "card.print": "Print licence",
   "card.private": "Your name is only used to draw the licence on your screen: it is not stored or sent anywhere.",
   "legal.counter": "The “rainbows for Lucas” counter adds one each time someone draws a rainbow on the home page, saves or prints a colouring page or makes their licence. Only that “+1” is sent. So that nobody can inflate it, the server (Cloudflare, in the European Union) keeps an anonymous fingerprint of the connection for one day, calculated so that your IP address cannot be worked out from it.",
-  "colour.all": "See all the pages"
+  "colour.all": "See all the pages",
+  "nav.secrets": "Secrets",
+  "secrets.title": "The secrets of Garabatia",
+  "secrets.lead": "This website is full of little bits of magic. This is what you can do here:",
+  "secrets.s1.t": "Draw rainbows",
+  "secrets.s1": "Draw with your finger or the mouse over the picture at the top. Every rainbow you draw, every page you save and every licence you make counts for Lucas.",
+  "secrets.s1.a": "Draw one now",
+  "secrets.s2.t": "Light up Lucas's sky",
+  "secrets.s2": "Every rainbow becomes a star. Together we complete constellations: a rainbow, Chispa, the pencil and, last of all, Scribble. Yours shine brighter.",
+  "secrets.s2.a": "Look at the sky",
+  "secrets.s3.t": "Find the 7 paper stars",
+  "secrets.s3": "Seven little yellow stars are hidden: five on this page, one on the colouring page, and Chispa carries the last one when she flies past. Catch her!",
+  "secrets.s4.t": "Get your drawing licence",
+  "secrets.s4": "With all seven stars you unlock a licence with your name to save or print. Your name never leaves your screen.",
+  "secrets.s4.a": "See my licence"
 }

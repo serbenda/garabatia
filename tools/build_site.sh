@@ -8,7 +8,7 @@ rm -rf _site
 mkdir -p _site/game
 rsync -a --exclude '.git' --exclude '.github' --exclude '_game' --exclude '_site' \
   --exclude 'README.md' --exclude 'CHANGELOG.md' --exclude '/tools' --exclude '/i18n' \
-  --exclude '/en' --exclude '/.gitignore' --exclude '/colorear/originales' --exclude '/worker' ./ _site/
+  --exclude '/en' --exclude '/.gitignore' --exclude '/colorear/originales' --exclude '/worker' --exclude '/design' --exclude '/tests' --exclude '/docs' --exclude '/Makefile' --exclude '/.editorconfig' --exclude '/.lighthouserc.json' ./ _site/
 python3 tools/build_en.py _site
 sed -i "s/const VERSION = 'dev';/const VERSION = '${VERSION}';/" _site/sw.js
 rsync -a --exclude '.git' --exclude '.github' --exclude 'tests' --exclude 'tools' \

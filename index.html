@@ -35,6 +35,7 @@
       <a class="logo" href="./" aria-label="Garabatia"><img src="img/logo-300.webp" alt="Garabatia" width="156" height="52"></a>
       <nav class="menu" aria-label="Secciones" data-i18n-aria="nav.label">
         <a href="#juego" data-i18n="nav.play">Jugar</a>
+        <a href="#secretos" data-i18n="nav.secrets">Secretos</a>
         <a href="#videos" data-i18n="nav.videos">Vídeos</a>
         <a href="#libro" data-i18n="nav.book">Libro</a>
         <a href="#amigos" data-i18n="nav.friends">Personajes</a>
@@ -69,6 +70,39 @@
         <button type="button" class="draw-toggle" aria-pressed="false" data-i18n="hero.draw">Dibuja un arcoíris aquí</button>
       </div>
     </div>
+
+    <section id="secretos" class="secrets">
+      <div class="wrap stack">
+        <h2 data-i18n="secrets.title">Los secretos de Garabatia</h2>
+        <p class="lead" data-i18n="secrets.lead">Esta web está llena de pequeñas magias. Esto es lo que puedes hacer en ella:</p>
+        <ol class="secret-list">
+          <li class="secret">
+            <span class="secret-art art-rainbow" aria-hidden="true"></span>
+            <h3 data-i18n="secrets.s1.t">Dibuja arcoíris</h3>
+            <p data-i18n="secrets.s1">Pasa el dedo o el ratón por la imagen de arriba. Cada arcoíris que dibujas, cada lámina que guardas y cada carné que haces cuenta para Lucas.</p>
+            <a href="#" class="secret-link" data-i18n="secrets.s1.a">Dibujar uno ahora</a>
+          </li>
+          <li class="secret">
+            <span class="secret-art art-sky" aria-hidden="true"></span>
+            <h3 data-i18n="secrets.s2.t">Enciende el cielo de Lucas</h3>
+            <p data-i18n="secrets.s2">Cada arcoíris se convierte en una estrella. Entre todos vamos completando constelaciones: un arcoíris, Chispa, el lápiz y, al final, Garabato. Las tuyas brillan más.</p>
+            <a href="#lucas" class="secret-link" data-i18n="secrets.s2.a">Mirar el cielo</a>
+          </li>
+          <li class="secret">
+            <span class="secret-art art-star" aria-hidden="true"></span>
+            <h3 data-i18n="secrets.s3.t">Busca las 7 estrellas de papel</h3>
+            <p data-i18n="secrets.s3">Hay siete estrellitas amarillas escondidas: cinco en esta página, una en la de colorear y la última la lleva Chispa cuando pasa volando. ¡Atrápala!</p>
+            <p class="secret-progress" aria-live="polite"></p>
+          </li>
+          <li class="secret">
+            <span class="secret-art art-card" aria-hidden="true"></span>
+            <h3 data-i18n="secrets.s4.t">Consigue tu carné de dibujante</h3>
+            <p data-i18n="secrets.s4">Con las siete estrellas desbloqueas un carné con tu nombre para guardar o imprimir. Tu nombre no sale de tu pantalla.</p>
+            <a href="carne.html" class="secret-link" data-i18n="secrets.s4.a">Ver mi carné</a>
+          </li>
+        </ol>
+      </div>
+    </section>
 
     <section id="juego" class="white">
       <div class="wrap split">

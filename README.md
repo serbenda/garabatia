@@ -2,11 +2,14 @@
 
 The website of [garabatia.com](https://garabatia.com): a world where everything you draw comes to life, made in memory of Lucas.
 
+**Full documentation:** [docs/](docs/README.md) — architecture diagrams, every DNS record and Cloudflare setting, deployment, operations runbook, decisions and a rebuild-from-scratch checklist.
+
 | Path | What it is |
 | --- | --- |
 | `/` | Home page: game, videos, book, characters, colouring pages, dedication |
 | `/en/` | The same pages in English, generated at build time |
-| `/colorear.html` | Colouring pages to fill in on screen (`?l=garabato`, `dragon`, `torre`, `amigos`) |
+| `/colorear.html` | Colouring pages to fill in on screen (`?l=<id>`, 17 pages listed in `colorear/laminas.json`) |
+| `/carne.html` | Printable drawing licence, unlocked by the hidden stars |
 | `/legal.html` | Legal notice and privacy |
 | `/game/` | The game **Garabatos / Scribbles**, copied from [serbenda/garabatos](https://github.com/serbenda/garabatos) at build time |
 | `/colorear/` | Printable A4 colouring pages (PDF) and the line art used on screen |
@@ -72,7 +75,7 @@ Use a clean black-and-white line drawing with closed shapes, so the paint bucket
 
 ## Working on it
 
-Plain HTML, CSS and JavaScript; the only build step is the English pages. Serve the folder locally, for example `python3 -m http.server`, and open <http://localhost:8000>. The `/game/` link only works once deployed.
+Plain HTML, CSS and JavaScript; the only build step is the English pages. `make help` lists the tasks: `make serve` (build and serve at <http://localhost:8000>), `make test`, `make check`, `make e2e`. The `/game/` link only works once deployed. See [docs/04-local-development.md](docs/04-local-development.md).
 
 Changes go to `development` and reach `main` through a pull request.
 
