@@ -57,10 +57,10 @@ closed shapes, no text, keep the characters as in the sheet) and then one prompt
 
 Edit `write_pdf()` in `tools/add_sheet.py`, then `make pdfs` rebuilds all PDFs from `colorear/originales/`.
 
-### Current pages (17)
+### Current pages (19)
 
 garabato, dragon, torre, amigos, valiente, coleta, sonadora, farolillo, hermano, pequena, bebe, chispa, mago,
-mago-arcoiris, todos-arcoiris, navidad-mago, navidad-amigos.
+mago-arcoiris, todos-arcoiris, navidad-mago, navidad-amigos, garabato-arcoiris, navidad-garabato.
 
 ## 9.5 Drawings for Lucas (gallery)
 

@@ -37,7 +37,7 @@ families: no accounts, no ads, no cookies, and it works offline once visited.
 | 🌙 **Night and day** | From 20:00 to 7:00 the cover turns into a night sky, and rainbows glow. |
 | 🎄 **Christmas** | From 1 December to 6 January, paper stars fall and Chispa wears a hat. |
 | ⭐ **Hidden stars** | Seven paper stars: five on the home page, one on the colouring page, one for catching Chispa. Find them all and print your drawing licence. |
-| 🎨 **Colouring pages** | 17 pages to colour on screen (paint bucket, pencil, zoom) or print as A4 PDFs. |
+| 🎨 **Colouring pages** | 19 pages to colour on screen (paint bucket, pencil, zoom) or print as A4 PDFs. |
 | 🌍 **Two languages** | Spanish and English, sharing the language choice with the game. |
 
 ## Architecture at a glance
