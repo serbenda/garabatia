@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.0 — 2026-12-10
+- The friends of Garabatia are now a rainbow of values: each one stands for what a good friend should be (courage, joy, imagination, tenderness, generosity, curiosity, loyalty), with its own colour. Scribble is creativity, Chispa is hope and the old wizard is wisdom.
+
 ## 1.3.0 — 2026-12-09
 - The old wizard joins the friends of Garabatia, and the friends' portraits lose their black background.
 - “Secrets of Garabatia” section on the home page: what the rainbows, the stars, the night and Chispa mean.
