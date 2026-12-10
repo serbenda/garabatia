@@ -24,6 +24,8 @@
   --green: #7dbe5c;
   --blue: #4d8fd6;
   --violet: #8e5cc2;
+  --indigo: #4b4fa8;
+  --gold: #d4a017;
   --title: 'Young Serif', Georgia, serif;
   --body: 'Comic Relief', 'Comic Sans MS', system-ui, sans-serif;
 }
@@ -112,6 +114,9 @@ section { padding: 80px 0; scroll-margin-top: 72px; }
 .friends img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 5px solid var(--c, var(--violet)); background: var(--white); }
 .friends h3 { font-size: 21px; color: var(--plum-dark); }
 .friends p { font-size: 16px; max-width: 200px; }
+.friends .pj-name { font-size: 15px; color: var(--ink-soft); margin-bottom: -6px; }
+.friends .pj-rainbow img { border-color: transparent; background: linear-gradient(var(--white), var(--white)) padding-box, conic-gradient(var(--red), var(--orange), var(--yellow), var(--green), var(--blue), var(--indigo), var(--violet), var(--red)) border-box; }
+.friends .pj-light img { border-color: var(--white); box-shadow: 0 0 0 2px #f6e7a8, 0 0 18px 4px rgba(245, 200, 66, .55); }
 .sheets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px; }
 .sheet { display: flex; flex-direction: column; gap: 12px; background: var(--white); border-radius: 20px; padding: 14px; box-shadow: 0 6px 20px rgba(53, 34, 63, .08); }
 .sheet img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; border: 1px solid #eee6f4; }
