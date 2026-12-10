@@ -114,6 +114,11 @@ section { padding: 80px 0; scroll-margin-top: 72px; }
 .friends img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 5px solid var(--c, var(--violet)); background: var(--white); }
 .friends h3 { font-size: 21px; color: var(--plum-dark); }
 .friends p { font-size: 16px; max-width: 200px; }
+.send-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 16px; padding: 0; margin: 0; list-style: none; counter-reset: step; }
+.send-steps li { counter-increment: step; background: var(--paper); border-radius: 18px; padding: 18px 18px 18px 64px; position: relative; font-size: 17px; }
+.send-steps li::before { content: counter(step); position: absolute; left: 16px; top: 16px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--plum); color: var(--white); font-family: var(--title); }
+.send-steps strong { display: block; font-family: var(--title); font-weight: 400; font-size: 20px; color: var(--plum-dark); }
+#galeria .note { font-size: 15px; color: var(--ink-soft); max-width: 60ch; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 24px; padding: 0; margin: 0; list-style: none; }
 .gallery li { display: flex; flex-direction: column; gap: 8px; text-align: center; }
 .gallery img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 14px; border: 5px solid var(--white); box-shadow: 0 8px 20px rgba(53, 34, 63, .15); }

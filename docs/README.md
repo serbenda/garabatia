@@ -22,6 +22,7 @@ keep it running and how to rebuild it from nothing. It is written so that a pers
 | 11 | [Operations and runbook](11-operations-runbook.md) | something broke, or a yearly task is due |
 | 12 | [Decisions](12-decisions.md) | understand *why* things are the way they are |
 | 13 | [Rebuild from scratch](13-rebuild-from-scratch.md) | recreate everything in new accounts |
+| 14 | [Ideas for later](14-ideas.md) | agreed ideas not built yet: drawings by e-mail published after review |
 
 ## Conventions in this guide
 
