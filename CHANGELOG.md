@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0 — 2026-12-10
+- “Dibujos para Lucas” now invites families to send a drawing: three steps and a button that opens an e-mail to hola@garabatia.com with the text ready. The drawings appear under it as they arrive.
+- `docs/14-ideas.md`: the idea of receiving drawings by e-mail and publishing them after review.
+
 ## 1.4.0 — 2026-12-10
 - Two new colouring pages with Garabato: drawing a rainbow, and decorating the Christmas tree. New portrait of the old wizard.
 - “Dibujos para Lucas” gallery, ready for the drawings families send to hola@garabatia.com: `tools/add_drawing.py` adds one (resized, metadata removed); the section stays hidden until the first drawing.

@@ -1,6 +1,6 @@
 // Garabatia — "Drawings for Lucas": the drawings families send to hola@garabatia.com.
 // The list lives in galeria/dibujos.json (written by tools/add_drawing.py).
-// The section stays hidden until there is at least one drawing.
+// The invitation to send a drawing is always shown; the list appears once there is a drawing.
 (function () {
   var section = document.getElementById('galeria');
   if (!section || !window.fetch) return;
@@ -21,6 +21,6 @@
       p.textContent = caption;
       a.appendChild(img); li.appendChild(a); li.appendChild(p); list.appendChild(li);
     });
-    section.hidden = false;
+    list.hidden = false;
   }).catch(function () { /* offline: the section stays hidden */ });
 })();

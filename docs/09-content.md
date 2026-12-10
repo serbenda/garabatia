@@ -64,8 +64,9 @@ mago-arcoiris, todos-arcoiris, navidad-mago, navidad-amigos, garabato-arcoiris, 
 
 ## 9.5 Drawings for Lucas (gallery)
 
-Families send drawings to `hola@garabatia.com`. The section *Dibujos para Lucas* on the home page stays
-hidden until there is at least one drawing.
+The section *Dibujos para Lucas* on the home page invites families to send a drawing: three steps and a
+button that opens an e-mail to `hola@garabatia.com` with the subject and a permission line already written.
+The list of drawings appears under it once there is at least one.
 
 1. Make sure the family agreed to publish it. No names, ages, schools, faces or other personal details in
    the picture, the caption or the id.
