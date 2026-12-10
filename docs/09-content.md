@@ -62,14 +62,29 @@ Edit `write_pdf()` in `tools/add_sheet.py`, then `make pdfs` rebuilds all PDFs f
 garabato, dragon, torre, amigos, valiente, coleta, sonadora, farolillo, hermano, pequena, bebe, chispa, mago,
 mago-arcoiris, todos-arcoiris, navidad-mago, navidad-amigos.
 
-## 9.5 Videos and book (paused)
+## 9.5 Drawings for Lucas (gallery)
+
+Families send drawings to `hola@garabatia.com`. The section *Dibujos para Lucas* on the home page stays
+hidden until there is at least one drawing.
+
+1. Make sure the family agreed to publish it. No names, ages, schools, faces or other personal details in
+   the picture, the caption or the id.
+2. ```bash
+   python3 tools/add_drawing.py dibujo.jpg arcoiris-1 "Un arcoíris para Lucas" "A rainbow for Lucas"
+   ```
+   It writes `galeria/<id>.webp` (≤ 1200 px, photo metadata removed), `galeria/<id>-400.webp` and puts the
+   entry first in `galeria/dibujos.json`. `js/gallery.js` shows the list, newest first.
+3. To remove a drawing (a family changes its mind): delete its two files and its entry in `dibujos.json`.
+4. `make check`, look at it with `make serve`, pull request.
+
+## 9.6 Videos and book (paused)
 
 The cards show *Muy pronto* (`soon` key). When a video is on YouTube, replace its `.thumb` with a link to the
 video (or an embed from `https://www.youtube-nocookie.com/embed/<id>`; that host must then be added to the
 CSP `frame-src` and to `ALLOWED_HOSTS` in `tools/check_site.py`, and the privacy page updated). When the book
 is on sale, replace the `book.soon` badge with a link to the store.
 
-## 9.6 Seasonal touches
+## 9.7 Seasonal touches
 
 Christmas runs from 1 December to 6 January (`js/time.js`). To add another season, add a class in `time.js`
 and its styles in `css/site.css`; keep it light and switch it off by date.
