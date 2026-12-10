@@ -9,7 +9,7 @@ brings the colours back to a world drawn in a book, helped by his friends and Ch
 The site at **https://garabatia.com** offers:
 
 - **The game *Garabatos / Scribbles*** at `/game/` — a platform game where what you draw becomes part of the world.
-- **Colouring pages** — 17 pages to colour on screen (`/colorear.html`) or print as A4 PDFs.
+- **Colouring pages** — 19 pages to colour on screen (`/colorear.html`) or print as A4 PDFs.
 - **The characters**, **videos** and **the picture book** (videos and book are shown as *coming soon*).
 - **The dedication to Lucas** and **Lucas's sky**, where every rainbow drawn by a visitor becomes a star.
 - **Little bits of magic**: a pencil cover that visitors colour on their first visit, a night version of the cover,

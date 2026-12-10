@@ -83,5 +83,15 @@
     "id": "navidad-amigos",
     "es": "Navidad con todos los amigos",
     "en": "Christmas with all the friends"
+  },
+  {
+    "id": "garabato-arcoiris",
+    "es": "Garabato dibuja un arcoíris",
+    "en": "Scribble draws a rainbow"
+  },
+  {
+    "id": "navidad-garabato",
+    "es": "Garabato decora el árbol de Navidad",
+    "en": "Scribble decorates the Christmas tree"
   }
 ]
