@@ -114,6 +114,10 @@ section { padding: 80px 0; scroll-margin-top: 72px; }
 .friends img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 5px solid var(--c, var(--violet)); background: var(--white); }
 .friends h3 { font-size: 21px; color: var(--plum-dark); }
 .friends p { font-size: 16px; max-width: 200px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 24px; padding: 0; margin: 0; list-style: none; }
+.gallery li { display: flex; flex-direction: column; gap: 8px; text-align: center; }
+.gallery img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 14px; border: 5px solid var(--white); box-shadow: 0 8px 20px rgba(53, 34, 63, .15); }
+.gallery p { font-size: 16px; }
 .friends .pj-name { font-size: 15px; color: var(--ink-soft); margin-bottom: -6px; }
 .friends .pj-rainbow img { border-color: transparent; background: linear-gradient(var(--white), var(--white)) padding-box, conic-gradient(var(--red), var(--orange), var(--yellow), var(--green), var(--blue), var(--indigo), var(--violet), var(--red)) border-box; }
 .friends .pj-light img { border-color: var(--white); box-shadow: 0 0 0 2px #f6e7a8, 0 0 18px 4px rgba(245, 200, 66, .55); }

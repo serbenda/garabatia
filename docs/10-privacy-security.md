@@ -14,6 +14,7 @@ accounts, no forms, no cookies, no advertising, no third-party trackers.
 | Visit statistics | Cloudflare Web Analytics | site owner | Cloudflare's retention (aggregated) | how many people visit; no cookies, no fingerprinting, no IP stored by us |
 | Rainbow total | D1 table `contador` | anyone (public number) | forever | the shared counter |
 | Daily limiter key | D1 table `visitas` | site owner | the day it was made (old rows deleted) | stop one connection adding more than 40 rainbows a day |
+| Drawings in the gallery | `galeria/` in the repository (public) | anyone | until the family asks to remove them | only with the family's permission; no personal details; photo metadata stripped by `tools/add_drawing.py` |
 | E-mails to `hola@` | the owner's Gmail (forwarded, not stored by Cloudflare) | site owner | as long as the owner keeps them | families send drawings and messages |
 | Server logs | GitHub Pages, Cloudflare | GitHub, Cloudflare | their policies | normal web hosting |
 
