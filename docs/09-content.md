@@ -5,7 +5,7 @@
 - Spanish: in the HTML files. English: `i18n/en.json`, one entry per `data-i18n` key.
 - Keys are grouped by section: `nav.*`, `hero.*`, `game.*`, `videos.*`, `book.*`, `friends.*`, `pj.*` (characters), `colour.*`, `secrets.*`, `lucas.*`, `footer.*`, `paint.*` (colouring page), `card.*` (licence), `legal.*`, `meta.*`.
 - Texts written by scripts (toasts, counter, licence) are in the `T` objects at the top of `js/magic.js`, `js/reveal.js`, `js/carne.js` and `js/colorear.js` (colour names).
-- Style of the texts: short, warm, for children and parents; never sad; Lucas is the only real name; the other children are called by what they do (*la valiente*, *el del farolillo*…).
+- Style of the texts: short, warm, for children and parents; never sad; Lucas is the only real name; the other children are called by what they do (*la valiente*, *el niño de las ceras*…).
 
 ## 9.2 Pictures
 
@@ -59,7 +59,7 @@ Edit `write_pdf()` in `tools/add_sheet.py`, then `make pdfs` rebuilds all PDFs f
 
 ### Current pages (19)
 
-garabato, dragon, torre, amigos, valiente, coleta, sonadora, farolillo, hermano, pequena, bebe, chispa, mago,
+garabato, dragon, torre, amigos, valiente, coleta, sonadora, ceras, hermano, pequena, bebe, chispa, mago,
 mago-arcoiris, todos-arcoiris, navidad-mago, navidad-amigos, garabato-arcoiris, navidad-garabato.
 
 ## 9.5 Drawings for Lucas (gallery)
